@@ -22,7 +22,8 @@ def _latin_font(bold=False):
     dirs = ["/usr/share/fonts/truetype/dejavu",
             "/usr/share/fonts/truetype/liberation",
             "/usr/share/fonts", "/Library/Fonts",
-            os.path.join(os.environ.get("WINDIR", "C:\\Windows"), "Fonts")]
+            os.path.join(os.environ["WINDIR"], "Fonts")
+            if os.environ.get("WINDIR") else ""]
     for d in dirs:
         for n in names:
             p = os.path.join(d, n)

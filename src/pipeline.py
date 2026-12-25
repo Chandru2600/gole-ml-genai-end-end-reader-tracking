@@ -53,7 +53,12 @@ MODEL_PATH = os.environ.get(
 GATES = {
     "mean_conf": 0.88,        # mean per-pair confidence
     "min_conf": 0.60,         # weakest per-pair confidence
-    "ink_coverage": 0.82,     # fraction of strip ink inside cell boxes
+    "ink_coverage": 0.90,     # fraction of strip ink inside cell boxes;
+    # dev accepted-exact winners were all >= 0.984 (n=286), so 0.90
+    # keeps a wide margin below dev while rejecting segmentations
+    # that drop a whole leading/trailing glyph (a dropped leading
+    # "00" pair is invisible to mod-97; see
+    # results/q1_leading_zero_investigation.md)
     "span_coverage": 0.55,    # cell span / ink span
     "pitch_ratio_lo": 0.25,   # cell pitch / strip height
     "pitch_ratio_hi": 1.35,
