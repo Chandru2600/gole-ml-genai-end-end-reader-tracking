@@ -13,7 +13,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 import os, sys
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
-from common import check_pair  # noqa: E402
+from common import gole_pairs_for_id, make_tracking_id  # noqa: E402
 
 def _latin_font(bold=False):
     names = (["DejaVuSans-Bold.ttf", "LiberationSans-Bold.ttf",
@@ -138,14 +138,18 @@ def barcode_image(payload_digits, width=520, height=110):
 
 def make_tracking(rng, payload_len=None):
     """Fictional tracking ID: payload (leading zeros allowed) + mod-97
-    check pair. Total digits even, payload 6..18 digits, total with check pair <=20 (decoder/adapter support 21-digit IDs via 11 pairs)."""
+    check pair (see common.py for the format). Default payload lengths
+    are even (6..18, total 8..20 digits) as in V1; an explicit odd
+    payload_len (7..19, total 9..21 digits incl. 21-digit IDs) uses
+    the length-tagged check pair so the reader can distinguish the
+    padded odd-length ID from an even ID with a leading zero."""
     if payload_len is None:
         payload_len = rng.choice([6, 8, 8, 10, 10, 12, 12, 14, 16, 18])
     payload = "".join(rng.choice("0123456789") for _ in range(payload_len))
     if rng.random() < 0.25:  # force leading zeros sometimes
         k = rng.randint(1, 3)
         payload = "0" * k + payload[k:]
-    return payload + check_pair(payload)
+    return make_tracking_id(payload)
 
 
 def render_label(tracking, glyph_paths, rng, layout=0):
@@ -171,7 +175,7 @@ def render_label(tracking, glyph_paths, rng, layout=0):
     d.text((640, 164), f"PIN {rng.randint(100000, 999999)}",
            font=ImageFont.truetype(FONT, 24), fill=(20, 20, 20))
     # Gole tracking region
-    pairs = [tracking[i:i + 2] for i in range(0, len(tracking), 2)]
+    pairs = gole_pairs_for_id(tracking)  # odd IDs: leading pad pair
     n = len(pairs)
     cell = min(96, (W - 120) // max(n, 1))
     gw = cell * n
