@@ -1,0 +1,9 @@
+{
+  "method": "Platt logistic on logit(clip(mean_conf,0.05,0.995)), L2 lambda=5 toward identity",
+  "a": 0.8814,
+  "b": -0.8804,
+  "fitted_on": "data/labels_dev_v2 (seed 20270101), V2 pipeline dev run",
+  "dev_ece_raw": 0.0421,
+  "dev_ece_calibrated_in_sample": 0.0218,
+  "note": "fresh/old/parcel ECE reported from their own runs; calibration not fitted on them"
+}

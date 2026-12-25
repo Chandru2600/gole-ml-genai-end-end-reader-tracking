@@ -1,0 +1,229 @@
+{
+  "n": 20,
+  "passed": 20,
+  "failed": [],
+  "cases": [
+    {
+      "case": "odd_payload7",
+      "truth": "123456707",
+      "expect": "accept_exact",
+      "pred": "123456707",
+      "accepted": true,
+      "mean_confidence": 1.0,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "odd_payload9_leading_zero",
+      "truth": "01234567844",
+      "expect": "accept_exact",
+      "pred": "01234567844",
+      "accepted": true,
+      "mean_confidence": 0.9946,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "odd_payload19_21digit",
+      "truth": "123456789012345678969",
+      "expect": "accept_exact",
+      "pred": "123456789012345678969",
+      "accepted": true,
+      "mean_confidence": 0.9997,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "odd_21digit_leading_zeros",
+      "truth": "000123456789012345612",
+      "expect": "accept_exact",
+      "pred": "000123456789012345612",
+      "accepted": true,
+      "mean_confidence": 0.9999,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "even_leading_zero_single",
+      "truth": "01234520",
+      "expect": "accept_exact",
+      "pred": "01234520",
+      "accepted": true,
+      "mean_confidence": 0.9995,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "even_leading_zeros_multiple",
+      "truth": "0001234520",
+      "expect": "accept_exact",
+      "pred": "0001234520",
+      "accepted": true,
+      "mean_confidence": 0.9999,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "even_payload18_20digit",
+      "truth": "98765432109876543246",
+      "expect": "accept_exact",
+      "pred": "98765432109876543246",
+      "accepted": true,
+      "mean_confidence": 0.9991,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "even_min_payload6",
+      "truth": "42424212",
+      "expect": "accept_exact",
+      "pred": "42424212",
+      "accepted": true,
+      "mean_confidence": 1.0,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "invalid_length_short6",
+      "truth": "123482",
+      "expect": "reject",
+      "pred": "123482",
+      "accepted": false,
+      "mean_confidence": 0.9809,
+      "rejection_reasons": [
+        "invalid_length"
+      ],
+      "pass": true
+    },
+    {
+      "case": "invalid_length_long24",
+      "truth": "123456789012345678901235",
+      "expect": "reject",
+      "pred": "778721272727",
+      "accepted": false,
+      "mean_confidence": 0.7998,
+      "rejection_reasons": [
+        "low_mean_confidence",
+        "low_min_confidence",
+        "weak_flipped_reading"
+      ],
+      "pass": true
+    },
+    {
+      "case": "invalid_checksum",
+      "truth": "555123456700",
+      "expect": "reject",
+      "pred": "555123456700",
+      "accepted": false,
+      "mean_confidence": 1.0,
+      "rejection_reasons": [
+        "check_pair"
+      ],
+      "pass": true
+    },
+    {
+      "case": "odd_legacy_check_reads_as_even",
+      "truth": "0765432142",
+      "expect": "accept_exact",
+      "pred": "0765432142",
+      "accepted": true,
+      "mean_confidence": 1.0,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "partial_symbols_occluded",
+      "truth": "246813579040",
+      "expect": "reject",
+      "pred": "27681357",
+      "accepted": false,
+      "mean_confidence": 0.9715,
+      "rejection_reasons": [
+        "check_pair"
+      ],
+      "pass": true
+    },
+    {
+      "case": "partial_label_cropped",
+      "truth": "246813579040",
+      "expect": "reject",
+      "pred": null,
+      "accepted": false,
+      "mean_confidence": null,
+      "rejection_reasons": [
+        "no_gole_strip_detected"
+      ],
+      "pass": true
+    },
+    {
+      "case": "empty_image",
+      "truth": null,
+      "expect": "reject",
+      "pred": null,
+      "accepted": false,
+      "mean_confidence": null,
+      "rejection_reasons": [
+        "no_gole_strip_detected"
+      ],
+      "pass": true
+    },
+    {
+      "case": "non_gole_image",
+      "truth": null,
+      "expect": "reject",
+      "pred": null,
+      "accepted": false,
+      "mean_confidence": null,
+      "rejection_reasons": [
+        "no_gole_strip_detected"
+      ],
+      "pass": true
+    },
+    {
+      "case": "barcode_only",
+      "truth": null,
+      "expect": "reject",
+      "pred": null,
+      "accepted": false,
+      "mean_confidence": null,
+      "rejection_reasons": [
+        "no_gole_strip_detected"
+      ],
+      "pass": true
+    },
+    {
+      "case": "unreadable_heavy_blur_noise",
+      "truth": "112233445511",
+      "expect": "reject",
+      "pred": "88888888888888888888",
+      "accepted": false,
+      "mean_confidence": 0.9914,
+      "rejection_reasons": [
+        "check_pair",
+        "empty_cells"
+      ],
+      "pass": true
+    },
+    {
+      "case": "rotated_180",
+      "truth": "998877665525",
+      "expect": "accept_exact",
+      "pred": "998877665525",
+      "accepted": true,
+      "mean_confidence": 0.9958,
+      "rejection_reasons": [],
+      "pass": true
+    },
+    {
+      "case": "rotated_90_portrait",
+      "truth": "998877665525",
+      "expect": "accept_exact",
+      "pred": "998877665525",
+      "accepted": true,
+      "mean_confidence": 0.9963,
+      "rejection_reasons": [],
+      "pass": true
+    }
+  ],
+  "odd_length_convention": "payload 6..19 digits + check pair; odd payloads use a length-tagged mod-97 check pair and the glyph encoding left-pads one zero; see common.py"
+}
