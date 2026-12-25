@@ -114,36 +114,12 @@ def generate(n, out_dir, seed, distort_all=True):
 
 
 def printable_pdf(path, n=120, seed=999):
-    """120 fictional labels, 6 per A4 page, for real print+photo testing
-    (prepared; printing/photographing not performed by us)."""
-    from reportlab.lib.pagesizes import A4
-    from reportlab.pdfgen import canvas
-    from reportlab.lib.utils import ImageReader
-    import io
-    rng = random.Random(seed)
-    bank = glyph_bank()
-    c = canvas.Canvas(path, pagesize=A4)
-    W, H = A4
-    rows = []
-    for i in range(n):
-        tracking = make_tracking(rng)
-        img, ann = render_label(tracking, bank, rng, layout=i % 3)
-        buf = io.BytesIO(); img.resize((500,316)).save(buf, format="JPEG", quality=62); buf.seek(0)
-        slot = i % 6
-        x = 28 + (slot % 2) * (W / 2 - 14)
-        y = H - 28 - (slot // 2 + 1) * ((H - 56) / 3)
-        c.drawImage(ImageReader(buf), x, y, width=W / 2 - 42,
-                    height=(H - 56) / 3 - 14)
-        c.setFont("Helvetica", 7)
-        c.drawString(x, y - 9, f"Sheet label {i + 1:03d} (fictional)")
-        rows.append({"label_no": i + 1, "tracking_number": tracking})
-        if slot == 5 and i != n - 1:
-            c.showPage()
-    c.save()
-    with open(path.replace(".pdf", "_ground_truth.csv"), "w",
-              newline="") as f:
-        w = csv.DictWriter(f, fieldnames=["label_no", "tracking_number"])
-        w.writeheader(); w.writerows(rows)
+    """120 fictional clean-design labels, 6 per A4 page, for real
+    print+photo testing (prepared; printing/photographing not
+    performed by us). Delegates to make_printable_pdf (V2 design)."""
+    from make_printable_pdf import build_pdf, write_ground_truth
+    rows = build_pdf(path, n=n)
+    write_ground_truth(rows, path.replace(".pdf", "_ground_truth.csv"))
     print("printable pdf", path, n)
 
 
