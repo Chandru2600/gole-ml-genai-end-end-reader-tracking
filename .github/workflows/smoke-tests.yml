@@ -11,6 +11,6 @@ jobs:
       - name: Install lightweight test dependencies
         run: pip install numpy pillow opencv-python-headless pytest
       - name: Syntax check
-        run: python -m compileall -q src scripts tests
-      - name: Collect tests (full suite needs tensorflow; see README)
-        run: python -m pytest tests -q --collect-only
+        run: python -m compileall -q .
+      - name: Run tests (no TensorFlow/model needed)
+        run: python -m pytest tests -q
