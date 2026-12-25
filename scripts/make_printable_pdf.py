@@ -13,7 +13,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(_HERE, "..", "src")))
 from clean_label import render_clean_label  # noqa: E402
-from labels import barcode_image, font_glyph  # noqa: E402
+from labels import barcode_bits, font_glyph  # noqa: E402
 from labels import make_tracking  # noqa: E402
 
 SEED = 20270404
@@ -93,10 +93,15 @@ def _draw_label_vector(c, x, y, w, meta, tracking, label_id):
         buf = io.BytesIO(); rgba.save(buf, format="PNG"); buf.seek(0)
         c.drawImage(ImageReader(buf), X(gx + i * cell), Y(gy + cell),
                     width=cell * sx, height=cell * sy, mask="auto")
-    bc = barcode_image(tracking, width=900, height=170)
-    buf = io.BytesIO(); bc.save(buf, format="PNG"); buf.seek(0)
-    c.drawImage(ImageReader(buf), X(320), Y(682), width=560 * sx,
-                height=104 * sy)
+    # One PDF point per module gives whole pixels at multiples of 72 dpi.
+    bits = barcode_bits(tracking)
+    unit = min(1.0, (w - 16) / (len(bits) + 24))
+    start = X(600) - len(bits) * unit / 2
+    c.setFillGray(0)
+    import re
+    for run in re.finditer("1+", bits):
+        c.rect(start + run.start() * unit, Y(682), len(run.group()) * unit,
+               104 * sy, fill=1, stroke=0)
     text(36, 706, "DRAFT  \u2022  TEST CONSIGNMENT  /  NOT FOR SHIPPING",
          22, True)
     text(1164, 706, "Fictional data", 22, right=True, gray=0.25)

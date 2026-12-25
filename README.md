@@ -1,5 +1,11 @@
 # Gole ML — End-to-End Parcel-Label Tracking Reader (Q1)
 
+## Dataset Preview
+
+[14 parcel labels, expected IDs and measured predictions](sample_dataset/README.md)
+
+## Overview
+
 Read a Gole tracking number from a parcel-label image, end to end:
 detect the Gole strip, segment the glyphs, recognise each pair with a
 two-head CNN, decode the decimal digits, and validate the result with
@@ -239,11 +245,9 @@ not physical photography.
 consistent glyph sizes, Code128, print instructions, attribution
 footer; varied fictional companies/hubs; odd/even lengths 8..21
 digits incl. leading zeros; ground-truth CSV alongside). Rendered
-label crops: **120/120 exact and accepted**. Code128 is generated
-by python-barcode; independent decoder verification was attempted
-with OpenCV's BarcodeDetector, which failed even on clean renders,
-so scannability is not independently verified. Rendered-crop
-decodability is not a physical-photo result.
+label crops: **120/120 exact and accepted**. The PDF uses vector Code 128 bars. ZXing-C++ matched all 120 codes at
+216, 288, 300, 360 and 576 DPI in digitally rendered barcode regions.
+A physical print and camera trial remains outstanding.
 
 ### Kaggle photographed printed sequences (test split, V1 measured)
 

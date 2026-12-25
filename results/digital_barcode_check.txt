@@ -1,0 +1,1 @@
+ZXing-C++ matched 120 of 120 Code 128 barcode crops to the tracking strings at each of 216, 288, 300, 360 and 576 DPI. The 120 PNGs also passed barcode decoding and Gole recognition. Digital renders only. No physical scan or camera measurement.

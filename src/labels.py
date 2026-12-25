@@ -124,17 +124,26 @@ def glyph_mask(path, size):
         sqm.resize((size, size), Image.LANCZOS)
 
 
-def barcode_image(payload_digits, width=520, height=110):
-    """Real Code128 barcode (scannable), rendered by python-barcode."""
+def barcode_bits(digits):
+    """Code 128 modules including the standard checksum and stop pattern."""
     import barcode
-    from barcode.writer import ImageWriter
-    code = barcode.get("code128", payload_digits, writer=ImageWriter())
-    buf = io.BytesIO()
-    code.write(buf, options={"write_text": False, "quiet_zone": 2.0,
-                             "module_height": 12.0})
-    buf.seek(0)
-    return Image.open(buf).convert("RGB").resize((width, height),
-                                                  Image.NEAREST)
+    return barcode.get("code128", digits).build()[0]
+
+
+def barcode_image(payload_digits, width=520, height=110):
+    """Centre integer-width bars, leaving at least 12 modules on each side."""
+    bits = barcode_bits(payload_digits)
+    unit = width // (len(bits) + 24)
+    if unit < 1:
+        raise ValueError("Insufficient width for Code 128 quiet zones")
+    x = (width - unit * len(bits)) // 2
+    image = Image.new("RGB", (width, height), "white")
+    draw = ImageDraw.Draw(image)
+    for bit in bits:
+        if bit == "1":
+            draw.rectangle((x, 1, x + unit - 1, height - 2), fill="black")
+        x += unit
+    return image
 
 
 def make_tracking(rng, payload_len=None):
