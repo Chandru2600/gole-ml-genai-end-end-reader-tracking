@@ -21,7 +21,9 @@ _HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, os.path.normpath(os.path.join(_HERE, "..", "src")))
 
 import gole_adapter as g  # noqa: E402
-from common import check_pair, normalise_glyph, validate_tracking  # noqa: E402
+from common import (check_pair, check_pair_length_tagged,  # noqa: E402
+                    gole_pairs_for_id, make_tracking_id,
+                    normalise_glyph, validate_tracking)
 
 VECTORS_PATH = os.path.join(_HERE, "test_vectors.json")
 SKIPPED = []
@@ -47,8 +49,9 @@ def test_validate_tracking_accepts_valid():
     payload = "948758"
     digits = payload + check_pair(payload)
     out = validate_tracking(digits)
-    assert out == {"digits": digits, "length_ok": True,
-                   "check_ok": True, "accepted": True}, out
+    assert out["digits"] == digits and out["length_ok"] is True
+    assert out["check_ok"] is True and out["accepted"] is True
+    assert out["parity"] == "even" and out["ambiguous"] is False, out
 
 
 def test_validate_tracking_rejects_tampered_check():
@@ -68,6 +71,9 @@ def test_validate_tracking_rejects_bad_shapes():
     too_long = long_payload + check_pair(long_payload)          # 24 digits
     out = validate_tracking(too_long)
     assert out["length_ok"] is False and out["accepted"] is False, out
+    # V2 minimum length: a 4-digit truncation can never be accepted
+    assert validate_tracking("1262")["accepted"] is False
+    assert validate_tracking("1262")["length_ok"] is False
 
 
 def test_normalise_glyph_shape_and_range():
@@ -167,6 +173,110 @@ def test_pipeline_default_model_path():
         expected = os.path.normpath(os.path.join(
             _HERE, "..", "models", "gole_two_head.keras"))
         assert pipeline.MODEL_PATH == expected, pipeline.MODEL_PATH
+
+
+
+def test_odd_length_id_round_trip():
+    # odd payload -> length-tagged check pair, glyph encoding pads one 0
+    for payload in ("1234567", "012345678", "1234567890123456789",
+                    "0001234567890123456"):
+        tid = make_tracking_id(payload)
+        assert len(tid) % 2 == 1 and len(tid) <= 21, tid
+        decoded = "".join(gole_pairs_for_id(tid))
+        assert decoded == "0" + tid
+        out = validate_tracking(decoded)
+        assert out["accepted"] is True and out["digits"] == tid, out
+        assert out["parity"] == "odd", out
+
+
+def test_odd_id_legacy_check_reads_as_even():
+    # Glyphs of an odd ID with a legacy untagged check pair are
+    # identical to an even ID with a leading zero, and validate as
+    # that even ID -- which is exactly why odd IDs must use the
+    # length-tagged check pair to be recognised as odd.
+    legacy = "7654321" + check_pair("7654321")
+    out = validate_tracking("0" + legacy)
+    assert out["accepted"] is True and out["parity"] == "even", out
+    assert out["digits"] == "0" + legacy, out
+    tagged = "7654321" + check_pair_length_tagged("7654321")
+    out = validate_tracking("0" + tagged)
+    assert out["accepted"] is True and out["parity"] == "odd", out
+    assert out["digits"] == tagged, out
+
+
+def test_leading_zero_even_id_not_stripped():
+    tid = make_tracking_id("00012345")  # even, genuine leading zeros
+    out = validate_tracking(tid)
+    assert out["accepted"] is True and out["digits"] == tid, out
+    assert out["parity"] == "even", out
+
+
+def test_make_tracking_id_rejects_bad_payload():
+    for bad in ("12345", "1" * 20, "12a456", ""):
+        try:
+            make_tracking_id(bad)
+        except ValueError:
+            continue
+        raise AssertionError(f"make_tracking_id({bad!r}) should raise")
+
+
+def test_pipeline_gate_failures():
+    """Completeness gates reject truncated/flipped/low-conf readings
+    without needing a model."""
+    import pipeline
+    base = {"val": {"accepted": True, "length_ok": True,
+                    "ambiguous": False},
+            "mean_conf": 0.99, "min_conf": 0.95, "flip": False,
+            "agreement": 3,
+            "features": {"ink_coverage": 0.99, "span_coverage": 0.98,
+                         "pitch_ratio": 0.85, "edge_clipped": False,
+                         "empty_cells": 0, "full_cells": 0}}
+    assert pipeline._gate_failures(base) == []
+    trunc = {**base, "features": {**base["features"],
+                                  "ink_coverage": 0.35,
+                                  "span_coverage": 0.40}}
+    assert "incomplete_strip_coverage" in pipeline._gate_failures(trunc)
+    flipped = {**base, "flip": True, "mean_conf": 0.78, "agreement": 1}
+    assert "weak_flipped_reading" in pipeline._gate_failures(flipped)
+    low = {**base, "mean_conf": 0.70, "min_conf": 0.50}
+    fails = pipeline._gate_failures(low)
+    assert "low_mean_confidence" in fails
+    assert "low_min_confidence" in fails
+    clipped = {**base, "features": {**base["features"],
+                                    "edge_clipped": True}}
+    assert "boundary_clipping" in pipeline._gate_failures(clipped)
+
+
+def test_calibration_monotonic():
+    import pipeline
+    vals = [pipeline.calibrate(c) for c in (0.5, 0.8, 0.9, 0.99)]
+    assert vals == sorted(vals) and all(0 < v < 1 for v in vals), vals
+
+def test_ink_span_ignores_border_specks():
+    import numpy as np
+    import pipeline
+    band = np.zeros((60, 500), dtype=bool)
+    band[10:50, 150:350] = True      # glyph row
+    band[20:26, 12] = True           # border speck far left
+    band[20:26, 488] = True          # border speck far right
+    cols = pipeline._ink_span_cols(band)
+    assert cols.min() == 150 and cols.max() == 349, (cols.min(), cols.max())
+
+
+def test_equal_cells_ink_centred_glyph_row():
+    import numpy as np
+    import pipeline
+    strip = np.full((140, 560, 3), 255, np.uint8)
+    # four dark glyph blobs centred with wide empty margins
+    for i in range(4):
+        x = 180 + i * 55
+        strip[45:95, x:x + 5] = 0
+        strip[45:95, x + 29:x + 34] = 0
+        strip[45:50, x:x + 34] = 0
+        strip[90:95, x:x + 34] = 0
+    cells, boxes = pipeline._equal_cells_ink(strip, 4)
+    assert len(cells) == 4
+    assert boxes[0][0] > 100 and boxes[-1][1] < 460, boxes
 
 
 def _all_tests():
