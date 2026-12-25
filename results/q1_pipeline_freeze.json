@@ -1,0 +1,8 @@
+{
+  "frozen_at": "2026-12-25",
+  "pipeline_sha256": "668a1d6260d1cd9d746eaf841777d7549ced46f255869c046c83204899e7ce7f",
+  "repo_pipeline_sha256": "668a1d6260d1cd9d746eaf841777d7549ced46f255869c046c83204899e7ce7f",
+  "model": "models/gole_two_head.keras",
+  "model_sha256": "43f7d157c0fdf3f27a8b6bbf9cbc027bf718a5d9a258227e566d9a120c45433e",
+  "note": "Final pipeline frozen before generating independent evaluation set seed 20270303; no tuning on new set."
+}

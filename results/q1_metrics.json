@@ -1,154 +1,4804 @@
 {
-  "simulated_camera_labels": {
+  "dev_v2_tuning_set": {
     "overall": {
       "n": 300,
-      "whole_number_exact_match": 0.9133333333333333,
-      "per_digit_acc": 0.9330845771144278,
+      "whole_number_exact_match": 0.9566666666666667,
+      "accepted_exact_rate": 0.9533333333333334,
+      "per_digit_acc": 0.9761549925484352,
       "detection_rate": 1.0,
-      "rejection_rate": 0.06999999999999995,
-      "mean_cer": 0.04578835978835979
+      "rejection_rate": 0.046666666666666634,
+      "accepted_count": 286,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.02056812169312169
     },
     "latency_ms": {
-      "mean": 266.0566666666667,
-      "median": 255.5,
-      "p95": 335.0
+      "mean": 1038.05,
+      "median": 1075.5,
+      "p95": 1576.4
+    },
+    "calibration_mean_confidence": {
+      "n": 300,
+      "ece": 0.03845933333333358,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 6,
+          "mean_confidence": 0.8679,
+          "exact_rate": 0.16666666666666666
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 294,
+          "mean_confidence": 0.9977224489795921,
+          "exact_rate": 0.9727891156462585
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 300,
+      "ece": 0.029182333333333414,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 4,
+          "mean_confidence": 0.6648750000000001,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 5,
+          "mean_confidence": 0.76104,
+          "exact_rate": 0.4
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 3,
+          "mean_confidence": 0.8359666666666666,
+          "exact_rate": 0.3333333333333333
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 288,
+          "mean_confidence": 0.9764510416666666,
+          "exact_rate": 0.9861111111111112
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "by_distortion": {
+      "background": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "blur": {
+        "n": 37,
+        "whole_number_exact_match": 0.6486486486486487,
+        "accepted_exact_rate": 0.6486486486486487,
+        "per_digit_acc": 0.8016528925619835,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.3513513513513513,
+        "accepted_count": 24,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.16676855426855428
+      },
+      "clean": {
+        "n": 29,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "lowlight": {
+        "n": 39,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 39,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "noise_jpeg": {
+        "n": 37,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 37,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "occlusion": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "perspective": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "rotation": {
+        "n": 37,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 37,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "shadow": {
+        "n": 29,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9655172413793104,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03448275862068961,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "5": {
+        "n": 64,
+        "whole_number_exact_match": 0.9375,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 0.9671875,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "accepted_count": 60,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0296875
+      },
+      "6": {
+        "n": 62,
+        "whole_number_exact_match": 0.9838709677419355,
+        "accepted_exact_rate": 0.9838709677419355,
+        "per_digit_acc": 0.9919354838709677,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.016129032258064502,
+        "accepted_count": 61,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.008064516129032258
+      },
+      "7": {
+        "n": 41,
+        "whole_number_exact_match": 0.9512195121951219,
+        "accepted_exact_rate": 0.9512195121951219,
+        "per_digit_acc": 0.9668989547038328,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04878048780487809,
+        "accepted_count": 39,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0313588850174216
+      },
+      "8": {
+        "n": 34,
+        "whole_number_exact_match": 0.9705882352941176,
+        "accepted_exact_rate": 0.9705882352941176,
+        "per_digit_acc": 0.9908088235294118,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02941176470588236,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.009191176470588236
+      },
+      "9": {
+        "n": 30,
+        "whole_number_exact_match": 0.9333333333333333,
+        "accepted_exact_rate": 0.9333333333333333,
+        "per_digit_acc": 0.9518518518518518,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.040740740740740744
+      },
+      "10": {
+        "n": 36,
+        "whole_number_exact_match": 0.9166666666666666,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.9736111111111111,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.02638888888888889
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "10": {
+        "n": 64,
+        "whole_number_exact_match": 0.9375,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 0.9671875,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "accepted_count": 60,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0296875
+      },
+      "12": {
+        "n": 62,
+        "whole_number_exact_match": 0.9838709677419355,
+        "accepted_exact_rate": 0.9838709677419355,
+        "per_digit_acc": 0.9919354838709677,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.016129032258064502,
+        "accepted_count": 61,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.008064516129032258
+      },
+      "14": {
+        "n": 41,
+        "whole_number_exact_match": 0.9512195121951219,
+        "accepted_exact_rate": 0.9512195121951219,
+        "per_digit_acc": 0.9668989547038328,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04878048780487809,
+        "accepted_count": 39,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0313588850174216
+      },
+      "16": {
+        "n": 34,
+        "whole_number_exact_match": 0.9705882352941176,
+        "accepted_exact_rate": 0.9705882352941176,
+        "per_digit_acc": 0.9908088235294118,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02941176470588236,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.009191176470588236
+      },
+      "18": {
+        "n": 30,
+        "whole_number_exact_match": 0.9333333333333333,
+        "accepted_exact_rate": 0.9333333333333333,
+        "per_digit_acc": 0.9518518518518518,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.040740740740740744
+      },
+      "20": {
+        "n": 36,
+        "whole_number_exact_match": 0.9166666666666666,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.9736111111111111,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.02638888888888889
+      }
+    },
+    "failure_categories": {
+      "validation_rejection": 13
+    },
+    "incorrectly_accepted": [],
+    "dataset": "data/labels_dev_v2"
+  },
+  "dev_v1_baseline": {
+    "overall": {
+      "n": 300,
+      "whole_number_exact_match": 0.9033333333333333,
+      "accepted_exact_rate": 0.9033333333333333,
+      "per_digit_acc": 0.9336810730253353,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.08666666666666667,
+      "accepted_count": 274,
+      "incorrect_acceptance_count": 3,
+      "false_acceptance_rate": 0.01,
+      "false_acceptance_among_accepted": 0.010948905109489052,
+      "accuracy_among_accepted": 0.9890510948905109,
+      "mean_cer": 0.05152910052910052
+    },
+    "latency_ms": {
+      "mean": 386.45666666666665,
+      "median": 330.5,
+      "p95": 808.3000000000001
+    },
+    "calibration_mean_confidence": {
+      "n": 300,
+      "ece": 0.08992100000000006,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 2,
+          "mean_confidence": 0.7743,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 3,
+          "mean_confidence": 0.8456333333333333,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 295,
+          "mean_confidence": 0.99624,
+          "exact_rate": 0.9186440677966101
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 0,
+      "ece": null,
+      "bins": []
+    },
+    "by_distortion": {
+      "background": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "blur": {
+        "n": 37,
+        "whole_number_exact_match": 0.4864864864864865,
+        "accepted_exact_rate": 0.4864864864864865,
+        "per_digit_acc": 0.6425619834710744,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.45945945945945943,
+        "accepted_count": 20,
+        "incorrect_acceptance_count": 2,
+        "false_acceptance_rate": 0.05405405405405406,
+        "false_acceptance_among_accepted": 0.1,
+        "accuracy_among_accepted": 0.9,
+        "mean_cer": 0.3038824538824539
+      },
+      "clean": {
+        "n": 29,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "lowlight": {
+        "n": 39,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 39,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "noise_jpeg": {
+        "n": 37,
+        "whole_number_exact_match": 0.972972972972973,
+        "accepted_exact_rate": 0.972972972972973,
+        "per_digit_acc": 0.9980392156862745,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.027027027027026973,
+        "accepted_count": 36,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0016891891891891893
+      },
+      "occlusion": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "perspective": {
+        "n": 32,
+        "whole_number_exact_match": 0.75,
+        "accepted_exact_rate": 0.75,
+        "per_digit_acc": 0.813953488372093,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.21875,
+        "accepted_count": 25,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03125,
+        "false_acceptance_among_accepted": 0.04,
+        "accuracy_among_accepted": 0.96,
+        "mean_cer": 0.11191096230158729
+      },
+      "rotation": {
+        "n": 37,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 37,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "shadow": {
+        "n": 29,
+        "whole_number_exact_match": 0.9655172413793104,
+        "accepted_exact_rate": 0.9655172413793104,
+        "per_digit_acc": 0.9676616915422885,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03448275862068961,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.019704433497536946
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 33,
+        "whole_number_exact_match": 0.9090909090909091,
+        "accepted_exact_rate": 0.9090909090909091,
+        "per_digit_acc": 0.9507575757575758,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09090909090909094,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.045454545454545456
+      },
+      "5": {
+        "n": 64,
+        "whole_number_exact_match": 0.890625,
+        "accepted_exact_rate": 0.890625,
+        "per_digit_acc": 0.925,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09375,
+        "accepted_count": 58,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.015625,
+        "false_acceptance_among_accepted": 0.017241379310344827,
+        "accuracy_among_accepted": 0.9827586206896551,
+        "mean_cer": 0.0625
+      },
+      "6": {
+        "n": 62,
+        "whole_number_exact_match": 0.9516129032258065,
+        "accepted_exact_rate": 0.9516129032258065,
+        "per_digit_acc": 0.9610215053763441,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.048387096774193505,
+        "accepted_count": 59,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.02150537634408602
+      },
+      "7": {
+        "n": 41,
+        "whole_number_exact_match": 0.9024390243902439,
+        "accepted_exact_rate": 0.9024390243902439,
+        "per_digit_acc": 0.9128919860627178,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.07317073170731703,
+        "accepted_count": 38,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.024390243902439025,
+        "false_acceptance_among_accepted": 0.02631578947368421,
+        "accuracy_among_accepted": 0.9736842105263158,
+        "mean_cer": 0.06620209059233449
+      },
+      "8": {
+        "n": 34,
+        "whole_number_exact_match": 0.8529411764705882,
+        "accepted_exact_rate": 0.8529411764705882,
+        "per_digit_acc": 0.9172794117647058,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.1470588235294118,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0661764705882353
+      },
+      "9": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9148148148148149,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.03571428571428571,
+        "accuracy_among_accepted": 0.9642857142857143,
+        "mean_cer": 0.07037037037037037
+      },
+      "10": {
+        "n": 36,
+        "whole_number_exact_match": 0.8888888888888888,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.95,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.04305555555555555
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 33,
+        "whole_number_exact_match": 0.9090909090909091,
+        "accepted_exact_rate": 0.9090909090909091,
+        "per_digit_acc": 0.9507575757575758,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09090909090909094,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.045454545454545456
+      },
+      "10": {
+        "n": 64,
+        "whole_number_exact_match": 0.890625,
+        "accepted_exact_rate": 0.890625,
+        "per_digit_acc": 0.925,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09375,
+        "accepted_count": 58,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.015625,
+        "false_acceptance_among_accepted": 0.017241379310344827,
+        "accuracy_among_accepted": 0.9827586206896551,
+        "mean_cer": 0.0625
+      },
+      "12": {
+        "n": 62,
+        "whole_number_exact_match": 0.9516129032258065,
+        "accepted_exact_rate": 0.9516129032258065,
+        "per_digit_acc": 0.9610215053763441,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.048387096774193505,
+        "accepted_count": 59,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.02150537634408602
+      },
+      "14": {
+        "n": 41,
+        "whole_number_exact_match": 0.9024390243902439,
+        "accepted_exact_rate": 0.9024390243902439,
+        "per_digit_acc": 0.9128919860627178,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.07317073170731703,
+        "accepted_count": 38,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.024390243902439025,
+        "false_acceptance_among_accepted": 0.02631578947368421,
+        "accuracy_among_accepted": 0.9736842105263158,
+        "mean_cer": 0.06620209059233449
+      },
+      "16": {
+        "n": 34,
+        "whole_number_exact_match": 0.8529411764705882,
+        "accepted_exact_rate": 0.8529411764705882,
+        "per_digit_acc": 0.9172794117647058,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.1470588235294118,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0661764705882353
+      },
+      "18": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9148148148148149,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.03571428571428571,
+        "accuracy_among_accepted": 0.9642857142857143,
+        "mean_cer": 0.07037037037037037
+      },
+      "20": {
+        "n": 36,
+        "whole_number_exact_match": 0.8888888888888888,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.95,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.04305555555555555
+      }
+    },
+    "failure_categories": {
+      "classification": 2,
+      "validation_rejection": 26,
+      "segmentation": 1
+    },
+    "incorrectly_accepted": [
+      {
+        "image_id": "label_00004.jpg",
+        "truth": "00317444806391",
+        "pred": "17808177808181",
+        "distortion": "blur",
+        "mean_confidence": 0.7894,
+        "category": "classification"
+      },
+      {
+        "image_id": "label_00217.jpg",
+        "truth": "9622524452",
+        "pred": "8823102153",
+        "distortion": "blur",
+        "mean_confidence": 0.7592,
+        "category": "classification"
+      },
+      {
+        "image_id": "label_00253.jpg",
+        "truth": "487055729506068129",
+        "pred": "27800025101717110797",
+        "distortion": "perspective",
+        "mean_confidence": 0.8143,
+        "category": "segmentation"
+      }
+    ],
+    "dataset": "data/labels_dev_v2",
+    "pipeline": "V1 (backup_v1 repo src)"
+  },
+  "fresh_test_v2": {
+    "overall": {
+      "n": 300,
+      "whole_number_exact_match": 0.9866666666666667,
+      "accepted_exact_rate": 0.98,
+      "per_digit_acc": 0.9977589641434262,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.020000000000000018,
+      "accepted_count": 294,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.0025925925925925925
+    },
+    "latency_ms": {
+      "mean": 2424.49,
+      "median": 2213.5,
+      "p95": 4715.2000000000035
+    },
+    "calibration_mean_confidence": {
+      "n": 300,
+      "ece": 0.012387333333333306,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 300,
+          "mean_confidence": 0.999054,
+          "exact_rate": 0.9866666666666667
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 300,
+      "ece": 0.01599666666666678,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 1,
+          "mean_confidence": 0.8625,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 299,
+          "mean_confidence": 0.9768010033444815,
+          "exact_rate": 0.9899665551839465
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "by_distortion": {
+      "background": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "blur": {
+        "n": 28,
+        "whole_number_exact_match": 0.8928571428571429,
+        "accepted_exact_rate": 0.8928571428571429,
+        "per_digit_acc": 0.9777777777777777,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.1071428571428571,
+        "accepted_count": 25,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.025793650793650792
+      },
+      "clean": {
+        "n": 28,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "lowlight": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "noise_jpeg": {
+        "n": 35,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 35,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "occlusion": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "perspective": {
+        "n": 47,
+        "whole_number_exact_match": 0.9787234042553191,
+        "accepted_exact_rate": 0.9787234042553191,
+        "per_digit_acc": 0.9983974358974359,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.021276595744680882,
+        "accepted_count": 46,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.001182033096926714
+      },
+      "rotation": {
+        "n": 28,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "shadow": {
+        "n": 41,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9512195121951219,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04878048780487809,
+        "accepted_count": 39,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 34,
+        "whole_number_exact_match": 0.9705882352941176,
+        "accepted_exact_rate": 0.9705882352941176,
+        "per_digit_acc": 0.9852941176470589,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02941176470588236,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.014705882352941176
+      },
+      "5": {
+        "n": 60,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 60,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "6": {
+        "n": 53,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 53,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "7": {
+        "n": 64,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 64,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "8": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "9": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9907407407407407,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09999999999999998,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.00925925925925926
+      },
+      "10": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 34,
+        "whole_number_exact_match": 0.9705882352941176,
+        "accepted_exact_rate": 0.9705882352941176,
+        "per_digit_acc": 0.9852941176470589,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02941176470588236,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.014705882352941176
+      },
+      "10": {
+        "n": 60,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 60,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "12": {
+        "n": 53,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 53,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "14": {
+        "n": 64,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 64,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "16": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "18": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9907407407407407,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09999999999999998,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.00925925925925926
+      },
+      "20": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "failure_categories": {
+      "validation_rejection": 4
+    },
+    "incorrectly_accepted": [],
+    "dataset": "data/labels_fresh_v2"
+  },
+  "fresh_test_v1_baseline": {
+    "overall": {
+      "n": 300,
+      "whole_number_exact_match": 0.94,
+      "accepted_exact_rate": 0.94,
+      "per_digit_acc": 0.9526892430278885,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.05666666666666664,
+      "accepted_count": 283,
+      "incorrect_acceptance_count": 1,
+      "false_acceptance_rate": 0.0033333333333333335,
+      "false_acceptance_among_accepted": 0.0035335689045936395,
+      "accuracy_among_accepted": 0.9964664310954063,
+      "mean_cer": 0.030831349206349206
+    },
+    "latency_ms": {
+      "mean": 864.9066666666666,
+      "median": 797.0,
+      "p95": 1523.400000000001
+    },
+    "calibration_mean_confidence": {
+      "n": 300,
+      "ece": 0.05637166666666658,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1,
+          "mean_confidence": 0.7062,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 2,
+          "mean_confidence": 0.8745499999999999,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 297,
+          "mean_confidence": 0.9981690235690235,
+          "exact_rate": 0.9494949494949495
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 0,
+      "ece": null,
+      "bins": []
+    },
+    "by_distortion": {
+      "background": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "blur": {
+        "n": 28,
+        "whole_number_exact_match": 0.75,
+        "accepted_exact_rate": 0.75,
+        "per_digit_acc": 0.825,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.25,
+        "accepted_count": 21,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.14007936507936508
+      },
+      "clean": {
+        "n": 28,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "lowlight": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "noise_jpeg": {
+        "n": 35,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 35,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "occlusion": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "perspective": {
+        "n": 47,
+        "whole_number_exact_match": 0.7659574468085106,
+        "accepted_exact_rate": 0.7659574468085106,
+        "per_digit_acc": 0.7964743589743589,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.21276595744680848,
+        "accepted_count": 37,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.02127659574468085,
+        "false_acceptance_among_accepted": 0.02702702702702703,
+        "accuracy_among_accepted": 0.972972972972973,
+        "mean_cer": 0.11334430935494764
+      },
+      "rotation": {
+        "n": 28,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "shadow": {
+        "n": 41,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 41,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 34,
+        "whole_number_exact_match": 0.9117647058823529,
+        "accepted_exact_rate": 0.9117647058823529,
+        "per_digit_acc": 0.9411764705882353,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.08823529411764708,
+        "accepted_count": 31,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.051470588235294115
+      },
+      "5": {
+        "n": 60,
+        "whole_number_exact_match": 0.9666666666666667,
+        "accepted_exact_rate": 0.9666666666666667,
+        "per_digit_acc": 0.9816666666666667,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.033333333333333326,
+        "accepted_count": 58,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.013333333333333334
+      },
+      "6": {
+        "n": 53,
+        "whole_number_exact_match": 0.9622641509433962,
+        "accepted_exact_rate": 0.9622641509433962,
+        "per_digit_acc": 0.9654088050314465,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.037735849056603765,
+        "accepted_count": 51,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.017295597484276733
+      },
+      "7": {
+        "n": 64,
+        "whole_number_exact_match": 0.90625,
+        "accepted_exact_rate": 0.90625,
+        "per_digit_acc": 0.9352678571428571,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.078125,
+        "accepted_count": 59,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.015625,
+        "false_acceptance_among_accepted": 0.01694915254237288,
+        "accuracy_among_accepted": 0.9830508474576272,
+        "mean_cer": 0.04575892857142857
+      },
+      "8": {
+        "n": 27,
+        "whole_number_exact_match": 0.9629629629629629,
+        "accepted_exact_rate": 0.9629629629629629,
+        "per_digit_acc": 0.9722222222222222,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03703703703703709,
+        "accepted_count": 26,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.006944444444444444
+      },
+      "9": {
+        "n": 30,
+        "whole_number_exact_match": 0.8666666666666667,
+        "accepted_exact_rate": 0.8666666666666667,
+        "per_digit_acc": 0.8685185185185185,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.1333333333333333,
+        "accepted_count": 26,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.08888888888888888
+      },
+      "10": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 34,
+        "whole_number_exact_match": 0.9117647058823529,
+        "accepted_exact_rate": 0.9117647058823529,
+        "per_digit_acc": 0.9411764705882353,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.08823529411764708,
+        "accepted_count": 31,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.051470588235294115
+      },
+      "10": {
+        "n": 60,
+        "whole_number_exact_match": 0.9666666666666667,
+        "accepted_exact_rate": 0.9666666666666667,
+        "per_digit_acc": 0.9816666666666667,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.033333333333333326,
+        "accepted_count": 58,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.013333333333333334
+      },
+      "12": {
+        "n": 53,
+        "whole_number_exact_match": 0.9622641509433962,
+        "accepted_exact_rate": 0.9622641509433962,
+        "per_digit_acc": 0.9654088050314465,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.037735849056603765,
+        "accepted_count": 51,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.017295597484276733
+      },
+      "14": {
+        "n": 64,
+        "whole_number_exact_match": 0.90625,
+        "accepted_exact_rate": 0.90625,
+        "per_digit_acc": 0.9352678571428571,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.078125,
+        "accepted_count": 59,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.015625,
+        "false_acceptance_among_accepted": 0.01694915254237288,
+        "accuracy_among_accepted": 0.9830508474576272,
+        "mean_cer": 0.04575892857142857
+      },
+      "16": {
+        "n": 27,
+        "whole_number_exact_match": 0.9629629629629629,
+        "accepted_exact_rate": 0.9629629629629629,
+        "per_digit_acc": 0.9722222222222222,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03703703703703709,
+        "accepted_count": 26,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.006944444444444444
+      },
+      "18": {
+        "n": 30,
+        "whole_number_exact_match": 0.8666666666666667,
+        "accepted_exact_rate": 0.8666666666666667,
+        "per_digit_acc": 0.8685185185185185,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.1333333333333333,
+        "accepted_count": 26,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.08888888888888888
+      },
+      "20": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 32,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "failure_categories": {
+      "validation_rejection": 17,
+      "segmentation": 1
+    },
+    "incorrectly_accepted": [
+      {
+        "image_id": "label_00157.jpg",
+        "truth": "18204696376505",
+        "pred": "0590716093679391",
+        "distortion": "perspective",
+        "mean_confidence": 0.7062,
+        "category": "segmentation"
+      }
+    ],
+    "dataset": "data/labels_fresh_v2",
+    "pipeline": "V1 (backup_v1 repo src), run after V2 fresh eval, not used for tuning"
+  },
+  "old300_previously_seen_v2": {
+    "overall": {
+      "n": 300,
+      "whole_number_exact_match": 0.97,
+      "accepted_exact_rate": 0.9633333333333334,
+      "per_digit_acc": 0.9850746268656716,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.036666666666666625,
+      "accepted_count": 289,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.015386243386243385
+    },
+    "latency_ms": {
+      "mean": 2344.51,
+      "median": 2096.0,
+      "p95": 4393.85
+    },
+    "calibration_mean_confidence": {
+      "n": 300,
+      "ece": 0.026736000000000003,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 3,
+          "mean_confidence": 0.8380666666666666,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 297,
+          "mean_confidence": 0.9983387205387205,
+          "exact_rate": 0.9797979797979798
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 300,
+      "ece": 0.026329333333333226,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 3,
+          "mean_confidence": 0.6391,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 1,
+          "mean_confidence": 0.7496,
+          "exact_rate": 0.0
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 4,
+          "mean_confidence": 0.8624,
+          "exact_rate": 0.5
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 292,
+          "mean_confidence": 0.9767729452054795,
+          "exact_rate": 0.9897260273972602
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
     },
     "by_distortion": {
       "background": {
         "n": 34,
         "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
         "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
+        "accepted_count": 34,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
         "mean_cer": 0.0
       },
       "blur": {
         "n": 29,
-        "whole_number_exact_match": 0.5862068965517241,
-        "per_digit_acc": 0.7357512953367875,
+        "whole_number_exact_match": 0.6896551724137931,
+        "accepted_exact_rate": 0.6896551724137931,
+        "per_digit_acc": 0.844559585492228,
         "detection_rate": 1.0,
-        "rejection_rate": 0.3793103448275862,
-        "mean_cer": 0.22991242474001095
+        "rejection_rate": 0.31034482758620685,
+        "accepted_count": 20,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.15916803503010402
       },
       "clean": {
         "n": 30,
         "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
         "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
         "mean_cer": 0.0
       },
       "lowlight": {
         "n": 30,
         "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
         "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
         "mean_cer": 0.0
       },
       "noise_jpeg": {
         "n": 30,
         "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
         "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
         "mean_cer": 0.0
       },
       "occlusion": {
         "n": 42,
         "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
         "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
+        "accepted_count": 42,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
         "mean_cer": 0.0
       },
       "perspective": {
         "n": 40,
-        "whole_number_exact_match": 0.725,
-        "per_digit_acc": 0.7864963503649635,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
         "detection_rate": 1.0,
-        "rejection_rate": 0.22499999999999998,
-        "mean_cer": 0.14119047619047617
+        "rejection_rate": 0.0,
+        "accepted_count": 40,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
       },
       "rotation": {
         "n": 33,
-        "whole_number_exact_match": 0.9393939393939394,
-        "per_digit_acc": 0.9263392857142857,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0,
-        "mean_cer": 0.03852813852813852
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
       },
       "shadow": {
         "n": 32,
-        "whole_number_exact_match": 0.96875,
-        "per_digit_acc": 0.9589371980676329,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 1.0,
         "detection_rate": 1.0,
-        "rejection_rate": 0.03125,
-        "mean_cer": 0.0046875
+        "rejection_rate": 0.0625,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
       }
     },
     "by_length_pairs": {
       "4": {
         "n": 28,
         "whole_number_exact_match": 0.9642857142857143,
-        "per_digit_acc": 0.9910714285714286,
+        "accepted_exact_rate": 0.9642857142857143,
+        "per_digit_acc": 0.9732142857142857,
         "detection_rate": 1.0,
         "rejection_rate": 0.0357142857142857,
-        "mean_cer": 0.008928571428571428
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.026785714285714284
       },
       "5": {
         "n": 63,
-        "whole_number_exact_match": 0.8888888888888888,
-        "per_digit_acc": 0.9253968253968254,
+        "whole_number_exact_match": 0.9682539682539683,
+        "accepted_exact_rate": 0.9682539682539683,
+        "per_digit_acc": 0.9777777777777777,
         "detection_rate": 1.0,
-        "rejection_rate": 0.07936507936507942,
-        "mean_cer": 0.06349206349206349
+        "rejection_rate": 0.031746031746031744,
+        "accepted_count": 61,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.01746031746031746
       },
       "6": {
         "n": 65,
-        "whole_number_exact_match": 0.9230769230769231,
-        "per_digit_acc": 0.9525641025641025,
+        "whole_number_exact_match": 0.9538461538461539,
+        "accepted_exact_rate": 0.9538461538461539,
+        "per_digit_acc": 0.9756410256410256,
         "detection_rate": 1.0,
-        "rejection_rate": 0.06153846153846154,
-        "mean_cer": 0.038461538461538464
+        "rejection_rate": 0.0461538461538461,
+        "accepted_count": 62,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.024358974358974363
       },
       "7": {
         "n": 54,
-        "whole_number_exact_match": 0.9444444444444444,
-        "per_digit_acc": 0.9576719576719577,
+        "whole_number_exact_match": 0.9814814814814815,
+        "accepted_exact_rate": 0.9814814814814815,
+        "per_digit_acc": 0.9986772486772487,
         "detection_rate": 1.0,
-        "rejection_rate": 0.03703703703703709,
-        "mean_cer": 0.031746031746031744
+        "rejection_rate": 0.01851851851851849,
+        "accepted_count": 53,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0013227513227513227
       },
       "8": {
         "n": 27,
-        "whole_number_exact_match": 0.8888888888888888,
-        "per_digit_acc": 0.9120370370370371,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
         "detection_rate": 1.0,
-        "rejection_rate": 0.11111111111111116,
-        "mean_cer": 0.05555555555555555
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
       },
       "9": {
         "n": 31,
-        "whole_number_exact_match": 0.8709677419354839,
-        "per_digit_acc": 0.899641577060932,
+        "whole_number_exact_match": 0.9354838709677419,
+        "accepted_exact_rate": 0.9354838709677419,
+        "per_digit_acc": 0.96415770609319,
         "detection_rate": 1.0,
-        "rejection_rate": 0.12903225806451613,
-        "mean_cer": 0.07168458781362007
+        "rejection_rate": 0.06451612903225812,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.035842293906810034
       },
       "10": {
         "n": 32,
-        "whole_number_exact_match": 0.90625,
-        "per_digit_acc": 0.9109375,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 1.0,
         "detection_rate": 1.0,
         "rejection_rate": 0.0625,
-        "mean_cer": 0.048437499999999994
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 28,
+        "whole_number_exact_match": 0.9642857142857143,
+        "accepted_exact_rate": 0.9642857142857143,
+        "per_digit_acc": 0.9732142857142857,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0357142857142857,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.026785714285714284
+      },
+      "10": {
+        "n": 63,
+        "whole_number_exact_match": 0.9682539682539683,
+        "accepted_exact_rate": 0.9682539682539683,
+        "per_digit_acc": 0.9777777777777777,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.031746031746031744,
+        "accepted_count": 61,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.01746031746031746
+      },
+      "12": {
+        "n": 65,
+        "whole_number_exact_match": 0.9538461538461539,
+        "accepted_exact_rate": 0.9538461538461539,
+        "per_digit_acc": 0.9756410256410256,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0461538461538461,
+        "accepted_count": 62,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.024358974358974363
+      },
+      "14": {
+        "n": 54,
+        "whole_number_exact_match": 0.9814814814814815,
+        "accepted_exact_rate": 0.9814814814814815,
+        "per_digit_acc": 0.9986772486772487,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.01851851851851849,
+        "accepted_count": 53,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0013227513227513227
+      },
+      "16": {
+        "n": 27,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 27,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "18": {
+        "n": 31,
+        "whole_number_exact_match": 0.9354838709677419,
+        "accepted_exact_rate": 0.9354838709677419,
+        "per_digit_acc": 0.96415770609319,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06451612903225812,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.035842293906810034
+      },
+      "20": {
+        "n": 32,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
       }
     },
     "failure_categories": {
-      "validation": 21,
-      "classification": 5
-    }
+      "validation_rejection": 9
+    },
+    "incorrectly_accepted": [],
+    "dataset": "data/labels_eval"
+  },
+  "old300_v1_original": null,
+  "kit_sim_photorealistic_simulation": {
+    "overall": {
+      "n": 120,
+      "whole_number_exact_match": 0.9583333333333334,
+      "accepted_exact_rate": 0.9583333333333334,
+      "per_digit_acc": 0.9551971326164874,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.025000000000000022,
+      "accepted_count": 117,
+      "incorrect_acceptance_count": 2,
+      "false_acceptance_rate": 0.016666666666666666,
+      "false_acceptance_among_accepted": 0.017094017094017096,
+      "accuracy_among_accepted": 0.9829059829059829,
+      "mean_cer": 0.018835978835978835
+    },
+    "latency_ms": {
+      "mean": 3594.2833333333333,
+      "median": 3310.0,
+      "p95": 5795.299999999999
+    },
+    "calibration_mean_confidence": {
+      "n": 120,
+      "ece": 0.039722500000000105,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 120,
+          "mean_confidence": 0.9980558333333335,
+          "exact_rate": 0.9583333333333334
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 120,
+      "ece": 0.01552416666666682,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 3,
+          "mean_confidence": 0.8738,
+          "exact_rate": 0.3333333333333333
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 117,
+          "mean_confidence": 0.9764230769230771,
+          "exact_rate": 0.9743589743589743
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "by_distortion": {
+      "carton": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.8947368421052632,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.03571428571428571,
+        "accuracy_among_accepted": 0.9642857142857143,
+        "mean_cer": 0.03796296296296296
+      },
+      "grey mailer": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "kraft": {
+        "n": 30,
+        "whole_number_exact_match": 0.9333333333333333,
+        "accepted_exact_rate": 0.9333333333333333,
+        "per_digit_acc": 0.927570093457944,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.033333333333333326,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.034482758620689655,
+        "accuracy_among_accepted": 0.9655172413793104,
+        "mean_cer": 0.03738095238095238
+      },
+      "white mailer": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 18,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 18,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "5": {
+        "n": 17,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "6": {
+        "n": 17,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "7": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9495798319327731,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.058823529411764705,
+        "false_acceptance_among_accepted": 0.058823529411764705,
+        "accuracy_among_accepted": 0.9411764705882353,
+        "mean_cer": 0.03361344537815126
+      },
+      "8": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9558823529411765,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.014705882352941176
+      },
+      "9": {
+        "n": 17,
+        "whole_number_exact_match": 0.8823529411764706,
+        "accepted_exact_rate": 0.8823529411764706,
+        "per_digit_acc": 0.8954248366013072,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.058823529411764705,
+        "false_acceptance_among_accepted": 0.0625,
+        "accuracy_among_accepted": 0.9375,
+        "mean_cer": 0.0522875816993464
+      },
+      "10": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9441176470588235,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.03235294117647059
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 18,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 18,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "10": {
+        "n": 17,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "12": {
+        "n": 17,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "14": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9495798319327731,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.058823529411764705,
+        "false_acceptance_among_accepted": 0.058823529411764705,
+        "accuracy_among_accepted": 0.9411764705882353,
+        "mean_cer": 0.03361344537815126
+      },
+      "16": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9558823529411765,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.014705882352941176
+      },
+      "18": {
+        "n": 17,
+        "whole_number_exact_match": 0.8823529411764706,
+        "accepted_exact_rate": 0.8823529411764706,
+        "per_digit_acc": 0.8954248366013072,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.058823529411764705,
+        "false_acceptance_among_accepted": 0.0625,
+        "accuracy_among_accepted": 0.9375,
+        "mean_cer": 0.0522875816993464
+      },
+      "20": {
+        "n": 17,
+        "whole_number_exact_match": 0.9411764705882353,
+        "accepted_exact_rate": 0.9411764705882353,
+        "per_digit_acc": 0.9441176470588235,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.05882352941176472,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.03235294117647059
+      }
+    },
+    "failure_categories": {
+      "validation_rejection": 3,
+      "segmentation": 2
+    },
+    "incorrectly_accepted": [
+      {
+        "image_id": "G-051.jpg",
+        "truth": "64636717940950",
+        "pred": "65670650",
+        "distortion": "kraft",
+        "mean_confidence": 0.9999,
+        "category": "segmentation"
+      },
+      {
+        "image_id": "G-117.jpg",
+        "truth": "072219234666956354",
+        "pred": "722124345956354",
+        "distortion": "carton",
+        "mean_confidence": 0.9542,
+        "category": "segmentation"
+      }
+    ],
+    "dataset": "user_test_kit/sim"
+  },
+  "kit_sim_by_condition": {
+    "overall": {
+      "n": 120,
+      "whole_number_exact_match": 0.9583333333333334,
+      "accepted_exact_rate": 0.9583333333333334,
+      "per_digit_acc": 0.9551971326164874,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.025000000000000022,
+      "accepted_count": 117,
+      "incorrect_acceptance_count": 2,
+      "false_acceptance_rate": 0.016666666666666666,
+      "false_acceptance_among_accepted": 0.017094017094017096,
+      "accuracy_among_accepted": 0.9829059829059829,
+      "mean_cer": 0.018835978835978835
+    },
+    "by_surface": {
+      "carton": {
+        "n": 30,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.8947368421052632,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06666666666666665,
+        "accepted_count": 28,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.03571428571428571,
+        "accuracy_among_accepted": 0.9642857142857143,
+        "mean_cer": 0.03796296296296296
+      },
+      "grey mailer": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "kraft": {
+        "n": 30,
+        "whole_number_exact_match": 0.9333333333333333,
+        "accepted_exact_rate": 0.9333333333333333,
+        "per_digit_acc": 0.927570093457944,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.033333333333333326,
+        "accepted_count": 29,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03333333333333333,
+        "false_acceptance_among_accepted": 0.034482758620689655,
+        "accuracy_among_accepted": 0.9655172413793104,
+        "mean_cer": 0.03738095238095238
+      },
+      "white mailer": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 30,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_blur": {
+      "0.35-0.5": {
+        "n": 32,
+        "whole_number_exact_match": 0.9375,
+        "accepted_exact_rate": 0.9375,
+        "per_digit_acc": 0.9385593220338984,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03125,
+        "accepted_count": 31,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.03125,
+        "false_acceptance_among_accepted": 0.03225806451612903,
+        "accuracy_among_accepted": 0.967741935483871,
+        "mean_cer": 0.03521825396825397
+      },
+      "0.5-0.65": {
+        "n": 32,
+        "whole_number_exact_match": 0.96875,
+        "accepted_exact_rate": 0.96875,
+        "per_digit_acc": 0.9715639810426541,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03125,
+        "accepted_count": 31,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0078125
+      },
+      "0.65-0.8": {
+        "n": 33,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 33,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "0.8-0.9": {
+        "n": 23,
+        "whole_number_exact_match": 0.9130434782608695,
+        "accepted_exact_rate": 0.9130434782608695,
+        "per_digit_acc": 0.896969696969697,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04347826086956519,
+        "accepted_count": 22,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.043478260869565216,
+        "false_acceptance_among_accepted": 0.045454545454545456,
+        "accuracy_among_accepted": 0.9545454545454546,
+        "mean_cer": 0.03840579710144927
+      }
+    },
+    "by_brightness": {
+      "80-90": {
+        "n": 47,
+        "whole_number_exact_match": 0.9361702127659575,
+        "accepted_exact_rate": 0.9361702127659575,
+        "per_digit_acc": 0.9414414414414415,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.021276595744680882,
+        "accepted_count": 46,
+        "incorrect_acceptance_count": 2,
+        "false_acceptance_rate": 0.0425531914893617,
+        "false_acceptance_among_accepted": 0.043478260869565216,
+        "accuracy_among_accepted": 0.9565217391304348,
+        "mean_cer": 0.024569402228976696
+      },
+      "90-95": {
+        "n": 35,
+        "whole_number_exact_match": 0.9714285714285714,
+        "accepted_exact_rate": 0.9714285714285714,
+        "per_digit_acc": 0.9637404580152672,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02857142857142858,
+        "accepted_count": 34,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.015714285714285715
+      },
+      "95-101": {
+        "n": 38,
+        "whole_number_exact_match": 0.9736842105263158,
+        "accepted_exact_rate": 0.9736842105263158,
+        "per_digit_acc": 0.9648760330578512,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.02631578947368418,
+        "accepted_count": 37,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.014619883040935673
+      }
+    },
+    "media_library_15_subset": {
+      "n": 15,
+      "whole_number_exact_match": 0.9333333333333333,
+      "accepted_exact_rate": 0.9333333333333333,
+      "per_digit_acc": 0.9257425742574258,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.0,
+      "accepted_count": 15,
+      "incorrect_acceptance_count": 1,
+      "false_acceptance_rate": 0.06666666666666667,
+      "false_acceptance_among_accepted": 0.06666666666666667,
+      "accuracy_among_accepted": 0.9333333333333333,
+      "mean_cer": 0.02222222222222222
+    },
+    "note": "media_library 15 images are byte-identical duplicates of kit sim images (md5-verified); subset reported, not double-counted"
+  },
+  "parcel_sim_procedural_plus_user15": {
+    "overall": {
+      "n": 100,
+      "whole_number_exact_match": 0.9,
+      "accepted_exact_rate": 0.88,
+      "per_digit_acc": 0.9346210995542348,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.09999999999999998,
+      "accepted_count": 90,
+      "incorrect_acceptance_count": 2,
+      "false_acceptance_rate": 0.02,
+      "false_acceptance_among_accepted": 0.022222222222222223,
+      "accuracy_among_accepted": 0.9777777777777777,
+      "mean_cer": 0.04873809523809523
+    },
+    "latency_ms": {
+      "mean": 3876.39,
+      "median": 3305.0,
+      "p95": 6681.499999999996
+    },
+    "calibration_mean_confidence": {
+      "n": 100,
+      "ece": 0.0965910000000001,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 100,
+          "mean_confidence": 0.9965910000000001,
+          "exact_rate": 0.9
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 100,
+      "ece": 0.07015300000000006,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 4,
+          "mean_confidence": 0.862725,
+          "exact_rate": 0.25
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 96,
+          "mean_confidence": 0.9746291666666668,
+          "exact_rate": 0.9270833333333334
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "by_distortion": {
+      "cardboard_angle": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "cardboard_closeup_indoor": {
+        "n": 5,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 5,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "cardboard_closeup_sunlight": {
+        "n": 5,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 5,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "cardboard_closeup_wrinkle": {
+        "n": 4,
+        "whole_number_exact_match": 0.75,
+        "accepted_exact_rate": 0.75,
+        "per_digit_acc": 0.7962962962962963,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.25,
+        "false_acceptance_among_accepted": 0.25,
+        "accuracy_among_accepted": 0.75,
+        "mean_cer": 0.041666666666666664
+      },
+      "cardboard_folded_label": {
+        "n": 4,
+        "whole_number_exact_match": 0.0,
+        "accepted_exact_rate": 0.0,
+        "per_digit_acc": 0.43333333333333335,
+        "detection_rate": 1.0,
+        "rejection_rate": 1.0,
+        "accepted_count": 0,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": null,
+        "accuracy_among_accepted": null,
+        "mean_cer": 0.5416666666666666
+      },
+      "cardboard_motion_blur": {
+        "n": 4,
+        "whole_number_exact_match": 0.0,
+        "accepted_exact_rate": 0.0,
+        "per_digit_acc": 0.4166666666666667,
+        "detection_rate": 1.0,
+        "rejection_rate": 1.0,
+        "accepted_count": 0,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": null,
+        "accuracy_among_accepted": null,
+        "mean_cer": 0.5517857142857143
+      },
+      "cardboard_print_faded": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "concrete_outdoor_shadow": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.75,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.25,
+        "accepted_count": 3,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "envelope_closeup_indoor": {
+        "n": 5,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 5,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "envelope_closeup_sunlight": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "envelope_low_quality_phone": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "envelope_wrinkled": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "floor_closeup_indoor": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "floor_outdoor_sunlight": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "plastic_closeup_indoor": {
+        "n": 5,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 5,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "plastic_closeup_shadow": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 0.75,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.25,
+        "accepted_count": 3,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "plastic_partial_occlusion": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "plastic_wrinkled_glare": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "user_provided_photorealistic": {
+        "n": 15,
+        "whole_number_exact_match": 0.9333333333333333,
+        "accepted_exact_rate": 0.9333333333333333,
+        "per_digit_acc": 0.9257425742574258,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 15,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.06666666666666667,
+        "false_acceptance_among_accepted": 0.06666666666666667,
+        "accuracy_among_accepted": 0.9333333333333333,
+        "mean_cer": 0.02222222222222222
+      },
+      "wood_lowlight": {
+        "n": 4,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 4,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "wood_table_closeup": {
+        "n": 5,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 5,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 12,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 12,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "5": {
+        "n": 21,
+        "whole_number_exact_match": 0.9523809523809523,
+        "accepted_exact_rate": 0.9523809523809523,
+        "per_digit_acc": 0.9952380952380953,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04761904761904767,
+        "accepted_count": 20,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.004761904761904762
+      },
+      "6": {
+        "n": 15,
+        "whole_number_exact_match": 0.6666666666666666,
+        "accepted_exact_rate": 0.6,
+        "per_digit_acc": 0.8111111111111111,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.33333333333333337,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.06666666666666667,
+        "false_acceptance_among_accepted": 0.1,
+        "accuracy_among_accepted": 0.9,
+        "mean_cer": 0.1388888888888889
+      },
+      "7": {
+        "n": 18,
+        "whole_number_exact_match": 0.9444444444444444,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.9523809523809523,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.047619047619047616
+      },
+      "8": {
+        "n": 13,
+        "whole_number_exact_match": 0.9230769230769231,
+        "accepted_exact_rate": 0.9230769230769231,
+        "per_digit_acc": 0.9615384615384616,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.07692307692307687,
+        "accepted_count": 12,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.038461538461538464
+      },
+      "9": {
+        "n": 10,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9166666666666666,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.1,
+        "false_acceptance_among_accepted": 0.1,
+        "accuracy_among_accepted": 0.9,
+        "mean_cer": 0.03333333333333333
+      },
+      "10": {
+        "n": 11,
+        "whole_number_exact_match": 0.9090909090909091,
+        "accepted_exact_rate": 0.9090909090909091,
+        "per_digit_acc": 0.9181818181818182,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09090909090909094,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.09090909090909091
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 12,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 12,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "10": {
+        "n": 21,
+        "whole_number_exact_match": 0.9523809523809523,
+        "accepted_exact_rate": 0.9523809523809523,
+        "per_digit_acc": 0.9952380952380953,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.04761904761904767,
+        "accepted_count": 20,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.004761904761904762
+      },
+      "12": {
+        "n": 15,
+        "whole_number_exact_match": 0.6666666666666666,
+        "accepted_exact_rate": 0.6,
+        "per_digit_acc": 0.8111111111111111,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.33333333333333337,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.06666666666666667,
+        "false_acceptance_among_accepted": 0.1,
+        "accuracy_among_accepted": 0.9,
+        "mean_cer": 0.1388888888888889
+      },
+      "14": {
+        "n": 18,
+        "whole_number_exact_match": 0.9444444444444444,
+        "accepted_exact_rate": 0.8888888888888888,
+        "per_digit_acc": 0.9523809523809523,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.047619047619047616
+      },
+      "16": {
+        "n": 13,
+        "whole_number_exact_match": 0.9230769230769231,
+        "accepted_exact_rate": 0.9230769230769231,
+        "per_digit_acc": 0.9615384615384616,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.07692307692307687,
+        "accepted_count": 12,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.038461538461538464
+      },
+      "18": {
+        "n": 10,
+        "whole_number_exact_match": 0.9,
+        "accepted_exact_rate": 0.9,
+        "per_digit_acc": 0.9166666666666666,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 1,
+        "false_acceptance_rate": 0.1,
+        "false_acceptance_among_accepted": 0.1,
+        "accuracy_among_accepted": 0.9,
+        "mean_cer": 0.03333333333333333
+      },
+      "20": {
+        "n": 11,
+        "whole_number_exact_match": 0.9090909090909091,
+        "accepted_exact_rate": 0.9090909090909091,
+        "per_digit_acc": 0.9181818181818182,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.09090909090909094,
+        "accepted_count": 10,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.09090909090909091
+      }
+    },
+    "failure_categories": {
+      "validation_rejection": 8,
+      "segmentation": 2
+    },
+    "incorrectly_accepted": [
+      {
+        "image_id": "parcel_018.jpg",
+        "truth": "005037481407",
+        "pred": "5037481407",
+        "distortion": "cardboard_closeup_wrinkle",
+        "mean_confidence": 0.9999,
+        "category": "segmentation"
+      },
+      {
+        "image_id": "user_G-117.jpg",
+        "truth": "072219234666956354",
+        "pred": "722124345956354",
+        "distortion": "user_provided_photorealistic",
+        "mean_confidence": 0.9542,
+        "category": "segmentation"
+      }
+    ],
+    "dataset": "data/parcel_sim_v2"
+  },
+  "printable_label_crops": {
+    "overall": {
+      "n": 120,
+      "whole_number_exact_match": 1.0,
+      "accepted_exact_rate": 1.0,
+      "per_digit_acc": 1.0,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.0,
+      "accepted_count": 120,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.0
+    },
+    "latency_ms": {
+      "mean": 940.9083333333333,
+      "median": 950.5,
+      "p95": 1072.0
+    },
+    "calibration_mean_confidence": {
+      "n": 120,
+      "ece": 0.001790833333333186,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 120,
+          "mean_confidence": 0.9982091666666668,
+          "exact_rate": 1.0
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "calibration_calibrated_confidence": {
+      "n": 120,
+      "ece": 0.02468249999999969,
+      "bins": [
+        {
+          "bin": [
+            0.0,
+            0.1
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.1,
+            0.2
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.2,
+            0.3
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.3,
+            0.4
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.4,
+            0.5
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.5,
+            0.6
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.6,
+            0.7
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.7,
+            0.8
+          ],
+          "n": 0,
+          "mean_confidence": null,
+          "exact_rate": null
+        },
+        {
+          "bin": [
+            0.8,
+            0.9
+          ],
+          "n": 1,
+          "mean_confidence": 0.844,
+          "exact_rate": 1.0
+        },
+        {
+          "bin": [
+            0.9,
+            1.0
+          ],
+          "n": 119,
+          "mean_confidence": 0.9764210084033617,
+          "exact_rate": 1.0
+        }
+      ],
+      "note": "confidence = mean per-pair geometric-mean softmax confidence of the winning hypothesis; outcome = whole-number exact match"
+    },
+    "by_distortion": {
+      "printable_clean_render": {
+        "n": 120,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 120,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "5": {
+        "n": 18,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 18,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "6": {
+        "n": 18,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 18,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "7": {
+        "n": 18,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 18,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "8": {
+        "n": 17,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 17,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "9": {
+        "n": 16,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "10": {
+        "n": 16,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 16,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "11": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "by_length_digits": {
+      "8": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "9": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "10": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "11": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "12": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "13": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "14": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "15": {
+        "n": 9,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 9,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "16": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "17": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "18": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "19": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "20": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      },
+      "21": {
+        "n": 8,
+        "whole_number_exact_match": 1.0,
+        "accepted_exact_rate": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "accepted_count": 8,
+        "incorrect_acceptance_count": 0,
+        "false_acceptance_rate": 0.0,
+        "false_acceptance_among_accepted": 0.0,
+        "accuracy_among_accepted": 1.0,
+        "mean_cer": 0.0
+      }
+    },
+    "failure_categories": {},
+    "incorrectly_accepted": [],
+    "dataset": "results/printable_label_crops"
+  },
+  "edge_cases": {
+    "n": 20,
+    "passed": 20,
+    "failed": [],
+    "cases": [
+      {
+        "case": "odd_payload7",
+        "truth": "123456707",
+        "expect": "accept_exact",
+        "pred": "123456707",
+        "accepted": true,
+        "mean_confidence": 1.0,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "odd_payload9_leading_zero",
+        "truth": "01234567844",
+        "expect": "accept_exact",
+        "pred": "01234567844",
+        "accepted": true,
+        "mean_confidence": 0.9946,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "odd_payload19_21digit",
+        "truth": "123456789012345678969",
+        "expect": "accept_exact",
+        "pred": "123456789012345678969",
+        "accepted": true,
+        "mean_confidence": 0.9997,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "odd_21digit_leading_zeros",
+        "truth": "000123456789012345612",
+        "expect": "accept_exact",
+        "pred": "000123456789012345612",
+        "accepted": true,
+        "mean_confidence": 0.9999,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "even_leading_zero_single",
+        "truth": "01234520",
+        "expect": "accept_exact",
+        "pred": "01234520",
+        "accepted": true,
+        "mean_confidence": 0.9995,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "even_leading_zeros_multiple",
+        "truth": "0001234520",
+        "expect": "accept_exact",
+        "pred": "0001234520",
+        "accepted": true,
+        "mean_confidence": 0.9999,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "even_payload18_20digit",
+        "truth": "98765432109876543246",
+        "expect": "accept_exact",
+        "pred": "98765432109876543246",
+        "accepted": true,
+        "mean_confidence": 0.9991,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "even_min_payload6",
+        "truth": "42424212",
+        "expect": "accept_exact",
+        "pred": "42424212",
+        "accepted": true,
+        "mean_confidence": 1.0,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "invalid_length_short6",
+        "truth": "123482",
+        "expect": "reject",
+        "pred": "123482",
+        "accepted": false,
+        "mean_confidence": 0.9809,
+        "rejection_reasons": [
+          "invalid_length"
+        ],
+        "pass": true
+      },
+      {
+        "case": "invalid_length_long24",
+        "truth": "123456789012345678901235",
+        "expect": "reject",
+        "pred": "778721272727",
+        "accepted": false,
+        "mean_confidence": 0.7998,
+        "rejection_reasons": [
+          "low_mean_confidence",
+          "low_min_confidence",
+          "weak_flipped_reading"
+        ],
+        "pass": true
+      },
+      {
+        "case": "invalid_checksum",
+        "truth": "555123456700",
+        "expect": "reject",
+        "pred": "555123456700",
+        "accepted": false,
+        "mean_confidence": 1.0,
+        "rejection_reasons": [
+          "check_pair"
+        ],
+        "pass": true
+      },
+      {
+        "case": "odd_legacy_check_reads_as_even",
+        "truth": "0765432142",
+        "expect": "accept_exact",
+        "pred": "0765432142",
+        "accepted": true,
+        "mean_confidence": 1.0,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "partial_symbols_occluded",
+        "truth": "246813579040",
+        "expect": "reject",
+        "pred": "27681357",
+        "accepted": false,
+        "mean_confidence": 0.9715,
+        "rejection_reasons": [
+          "check_pair"
+        ],
+        "pass": true
+      },
+      {
+        "case": "partial_label_cropped",
+        "truth": "246813579040",
+        "expect": "reject",
+        "pred": null,
+        "accepted": false,
+        "mean_confidence": null,
+        "rejection_reasons": [
+          "no_gole_strip_detected"
+        ],
+        "pass": true
+      },
+      {
+        "case": "empty_image",
+        "truth": null,
+        "expect": "reject",
+        "pred": null,
+        "accepted": false,
+        "mean_confidence": null,
+        "rejection_reasons": [
+          "no_gole_strip_detected"
+        ],
+        "pass": true
+      },
+      {
+        "case": "non_gole_image",
+        "truth": null,
+        "expect": "reject",
+        "pred": null,
+        "accepted": false,
+        "mean_confidence": null,
+        "rejection_reasons": [
+          "no_gole_strip_detected"
+        ],
+        "pass": true
+      },
+      {
+        "case": "barcode_only",
+        "truth": null,
+        "expect": "reject",
+        "pred": null,
+        "accepted": false,
+        "mean_confidence": null,
+        "rejection_reasons": [
+          "no_gole_strip_detected"
+        ],
+        "pass": true
+      },
+      {
+        "case": "unreadable_heavy_blur_noise",
+        "truth": "112233445511",
+        "expect": "reject",
+        "pred": "88888888888888888888",
+        "accepted": false,
+        "mean_confidence": 0.9914,
+        "rejection_reasons": [
+          "check_pair",
+          "empty_cells"
+        ],
+        "pass": true
+      },
+      {
+        "case": "rotated_180",
+        "truth": "998877665525",
+        "expect": "accept_exact",
+        "pred": "998877665525",
+        "accepted": true,
+        "mean_confidence": 0.9958,
+        "rejection_reasons": [],
+        "pass": true
+      },
+      {
+        "case": "rotated_90_portrait",
+        "truth": "998877665525",
+        "expect": "accept_exact",
+        "pred": "998877665525",
+        "accepted": true,
+        "mean_confidence": 0.9963,
+        "rejection_reasons": [],
+        "pass": true
+      }
+    ],
+    "odd_length_convention": "payload 6..19 digits + check pair; odd payloads use a length-tagged mod-97 check pair and the glyph encoding left-pads one zero; see common.py"
+  },
+  "calibration_fit": {
+    "method": "Platt logistic on logit(clip(mean_conf,0.05,0.995)), L2 lambda=5 toward identity",
+    "a": 0.8814,
+    "b": -0.8804,
+    "fitted_on": "data/labels_dev_v2 (seed 20270101), V2 pipeline dev run",
+    "dev_ece_raw": 0.0421,
+    "dev_ece_calibrated_in_sample": 0.0218,
+    "note": "fresh/old/parcel ECE reported from their own runs; calibration not fitted on them"
   },
   "kaggle_real_photo_sequences_test": {
     "as_captured": {
@@ -206,5 +4856,12 @@
       "per_digit_acc": 0.96484375
     }
   },
-  "provenance": "A synthetic simulated; B measured on Kaggle photographed printed sequences (not parcel labels, not our photographs)"
+  "provenance": {
+    "date": "2026-12-25",
+    "pipeline": "V2 final correction (completeness gates incl. symbol-spacing uniformity, ink-span equal-cell sweep, calibrated confidence; aspect-count penalty/pool restriction removed - see results/q1_final_investigation/)",
+    "tuning": "thresholds tuned on dev set only (seed 20270101); fresh (seed 20270202), old-300 (previously seen), kit and parcel sim not used for threshold tuning",
+    "kit": "user-provided test kit sim images; photorealistic simulation, not physical photographs; 15 media-library images are byte-identical duplicates of kit sim subset",
+    "kaggle": "V1 metrics preserved; model unchanged in V2, Kaggle sequence evaluation not rerun",
+    "physical_photos": "not performed; requirement unmet"
+  }
 }
