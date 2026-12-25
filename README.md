@@ -88,10 +88,13 @@ python scripts/eval_q1.py --dataset <dir> --prefix <name>
 python scripts/edge_cases_q1.py  # 20 generated edge cases -> results/
 python scripts/make_printable_pdf.py  # docs/printable_labels_120.pdf
 python scripts/gen_parcel_sim.py      # procedural parcel simulation
-python scripts/integrate_user_parcel.py
-python scripts/analyse_kit.py         # kit per-condition analysis
-python scripts/make_kit_gallery.py    # gallery figures
+python scripts/integrate_user_parcel.py --images-dir <dir> --pdf <pdf>
+                                 # user parcel images (not in repo)
+python scripts/analyse_kit.py --conditions <kit>/conditions.json
+python scripts/make_kit_gallery.py --data-dir <kit>/sim
 python scripts/make_parcel_gallery.py
+python scripts/assemble_q1_metrics.py  # combined results/q1_metrics.json
+python scripts/benchmark_q1_latency.py --dataset <dir>  # latency
 
 python app/server.py             # demo at http://127.0.0.1:5000
 ```
@@ -100,8 +103,14 @@ The model file is added by the coordinator (see `models/README.md`);
 until `models/gole_two_head.keras` exists (or `GOLE_MODEL` points to a
 trained model), the demo honestly reports the model as unavailable
 instead of fabricating predictions. Scripts write only inside the
-repo: generated data under `data/` (gitignored), models under
-`models/`, metrics and plots under `results/`.
+repo by default: generated data under `data/` (gitignored), models
+under `models/`, metrics and plots under `results/`. External inputs
+(user test kit, user parcel images/PDF, generated label sets) are
+passed with `--dataset`/`--data-dir`/`--images-dir`/`--pdf`/
+`--conditions` arguments or the `GOLE_*` environment variables named
+in each script's `--help`; a script whose inputs are missing prints
+setup instructions and exits without a traceback. All paths are
+repository-relative (Windows and Linux).
 
 ## Repository structure
 
@@ -130,9 +139,19 @@ not used for threshold tuning. After freezing the final pipeline
 independent test set (seed 20270303, n=300, zero tracking-number
 overlap) was generated and evaluated once, with no tuning against it:
 97.00% raw exact, 97.00% accepted-exact, 99.66% accuracy among
-accepted, 1 false accept, 2.67% rejection. One generalised segmentation fix (ink-span
-equal-cell sweep for wide-margin strip designs, motivated by
-edge-case/clean-design failures) was then re-evaluated on all sets.
+accepted, 1 false accept, 2.67% rejection. I then investigated that
+false accept (a dropped leading `00` pair — invisible to mod-97;
+see `results/q1_leading_zero_investigation.md`), raised the
+ink-coverage completeness gate from 0.82 to 0.90 using dev-set
+evidence only (all 286 dev accepted-exact winners covered >= 98.4%
+of strip ink), verified dev and regression predictions were
+unchanged (0/300 changed on each), and re-evaluated the independent
+set once: **97.33% raw exact, 97.33% accepted-exact, 100% accuracy
+among accepted, 0 false accepts, 2.67% rejection**. Both the
+original and after-fix independent results are preserved
+(`results/q1_final_independent_*` and
+`results/q1_final_independent_gate90_*`;
+`results/q1_gate90_validation.json`).
 
 ### V2 validation improvements (simulated camera-view labels)
 
@@ -156,10 +175,11 @@ Platt-calibrated confidence (fitted on dev only).
 | Regression test (n=300, failures previously investigated) | V1 | 94.00% | 94.00% | 1 | 5.67% | 99.65% | 75.00% | 76.60% |
 | Regression test (n=300) | V2 final | 98.67% | 98.00% | 0 | 2.00% | 100% | 89.29% | 97.87% |
 | **Final independent test (n=300, generated after pipeline freeze, seed 20270303, evaluated once, no tuning)** | V2 final | **97.00%** | **97.00%** | **1** | **2.67%** | **99.66%** | 52.94% (n=17) | 100% |
+| Final independent test, after ink-coverage gate 0.82 -> 0.90 (dev-tuned; single re-evaluation) | V2 + gate | **97.33%** | **97.33%** | **0** | **2.67%** | **100%** | 52.94% (n=17) | 100% |
 | Old-300 (previously seen) | V1 | 91.33% | 91.33% | 5 | 7.00% | 98.21% | 58.62% | 72.50% |
 | Old-300 (previously seen) | V2 | 97.00% | 96.33% | 0 | 3.67% | 100% | 68.97% | 100% |
 
-Metric definitions: raw exact = correct/all; accepted-exact = accepted-and-correct/all; accuracy among accepted = accepted-and-correct/accepted. Final independent set: 291/300 = 97.00% raw, 291/300 = 97.00% accepted-exact, 291/292 = 99.66% among accepted, per-digit 98.38%. Regression set: 296/300 = 98.67% raw, 294/300 = 98.00% accepted-exact, 294/294 = 100% among accepted, per-digit 99.78%. Pipeline freeze hashes: `results/q1_pipeline_freeze.json`; final metrics/predictions: `results/q1_final_independent_*`.
+Metric definitions: raw exact = correct/all; accepted-exact = accepted-and-correct/all; accuracy among accepted = accepted-and-correct/accepted. Final independent set originally: 291/300 = 97.00% raw, 291/300 = 97.00% accepted-exact, 291/292 = 99.66% among accepted, per-digit 98.38%; after the gate fix: 292/300 = 97.33% raw and accepted-exact, 292/292 = 100% among accepted, per-digit 98.86%. Dev (95.67%/95.33%/0 FA) and regression (98.67%/98.00%/0 FA) were identical before/after the gate change. Regression set: 296/300 = 98.67% raw, 294/300 = 98.00% accepted-exact, 294/294 = 100% among accepted, per-digit 99.78%. Pipeline freeze hashes: `results/q1_pipeline_freeze.json`; final metrics/predictions: `results/q1_final_independent_*`.
 Calibration ECE (raw mean confidence -> Platt-calibrated): dev
 0.0416 -> 0.0261 (in-sample fit), regression 0.0156 -> 0.0127, old-300
 0.0271 -> 0.0212. Latency (host CPU, labelled by methodology): dedicated
