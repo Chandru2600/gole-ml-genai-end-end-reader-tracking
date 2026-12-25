@@ -175,6 +175,14 @@ def write_ground_truth(rows, path):
 
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _ap.ArgumentParser(description=__doc__).parse_args()
+    from labels import GOLE_PUA_TTF as _ttf
+    if not os.path.isfile(_ttf):
+        print("Official Gole PUA font not found:", _ttf)
+        print("Run: npm install @gole-number-system/gole-core")
+        print("(or set GOLE_PUA_TTF; see README).")
+        sys.exit(2)
     ROOT = os.path.normpath(os.path.join(_HERE, ".."))
     # exclude IDs used in train/dev/fresh/old sets when available
     exclude = set()
@@ -188,9 +196,6 @@ if __name__ == "__main__":
             exclude |= {r["tracking_number"]
                         for r in csv.DictReader(open(p))}
     docs = os.path.join(ROOT, "docs")
-    if not os.path.isdir(docs):  # shared/ layout
-        docs = os.path.join(ROOT, "repos",
-                            "gole-ml-genai-end-end-reader-tracking", "docs")
     os.makedirs(docs, exist_ok=True)
     pdf = os.path.join(docs, "printable_labels_120.pdf")
     rows = build_pdf(pdf, exclude=exclude,

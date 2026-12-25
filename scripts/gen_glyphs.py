@@ -126,6 +126,19 @@ def kaggle_glyphs():
 
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _ap.ArgumentParser(description=__doc__).parse_args()
+    from labels import GOLE_PUA_TTF as _ttf
+    if not os.path.isfile(_ttf):
+        print("Official Gole PUA font not found:", _ttf)
+        print("Run: npm install @gole-number-system/gole-core")
+        print("(or set GOLE_PUA_TTF to the font file; see README).")
+        sys.exit(2)
+    if not os.path.isfile(os.path.join(DATA, "kaggle", "metadata.csv")):
+        print("Kaggle dataset not found under data/kaggle/.")
+        print("Run scripts/download_dataset.py (own Kaggle account) and")
+        print("unzip it into data/kaggle/; see README.")
+        sys.exit(2)
     os.makedirs(DATA, exist_ok=True)
     set_seeds()
     X, y, s = font_dataset()

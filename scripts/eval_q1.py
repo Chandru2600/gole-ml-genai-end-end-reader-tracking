@@ -283,13 +283,32 @@ def main():
     ap.add_argument("--all", action="store_true",
                     help="old-300 + dev + fresh + Kaggle sequences")
     args = ap.parse_args()
+    if args.dataset and not os.path.isabs(args.dataset):
+        cand = os.path.join(ROOT, args.dataset)
+        if os.path.isdir(cand):
+            args.dataset = cand
+    if args.dataset and not os.path.isfile(
+            os.path.join(args.dataset, "annotations.csv")):
+        print("Dataset not found:", args.dataset)
+        print("Expected a directory containing annotations.csv and the")
+        print("label images. Generate sets with scripts/gen_labels.py,")
+        print("or pass --dataset <dir> (absolute, or relative to the")
+        print("repository root). See README 'Commands'.")
+        return 2
+    from pipeline import MODEL_PATH
+    if not os.path.isfile(os.environ.get("GOLE_MODEL", MODEL_PATH)):
+        print("Model not found:", os.environ.get("GOLE_MODEL", MODEL_PATH))
+        print("Train it with scripts/train_main.py (needs the font and")
+        print("Kaggle glyph data, see README) or set GOLE_MODEL to a")
+        print("trained gole_two_head.keras file.")
+        return 2
     model = load_model()
     if args.dataset:
         out, metrics = evaluate_dataset(model, args.dataset)
         metrics["dataset"] = args.dataset
         write_outputs(out, metrics, args.prefix or "q1_eval")
         print(json.dumps(metrics["overall"], indent=2))
-        return
+        return 0
     combined = {}
     for prefix, (rel, note) in DATASETS.items():
         data_dir = os.path.join(ROOT, rel)
@@ -320,7 +339,8 @@ def main():
     with open(os.path.join(ROOT, "results/q1_metrics.json"), "w") as f:
         json.dump(legacy, f, indent=2)
     print("wrote results/q1_metrics.json + per-dataset JSON/CSV")
+    return 0
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

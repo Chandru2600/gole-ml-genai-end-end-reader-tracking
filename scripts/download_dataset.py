@@ -6,9 +6,10 @@ empty when checked on 2026-12-25, so use is limited to this assessment and
 the data must not be redistributed. Requires a Kaggle account/API token
 (~/.kaggle/kaggle.json) OR manual download of the zip from the dataset page.
 """
-import os, subprocess, sys
+import argparse, os, subprocess, sys
 
 def main():
+    argparse.ArgumentParser(description=__doc__).parse_args()
     dest = os.environ.get("GOLE_DATA_DIR", "data")
     os.makedirs(dest, exist_ok=True)
     print("Option A (Kaggle CLI):  kaggle datasets download -d revelly/gole-numerals-dataset -p", dest)

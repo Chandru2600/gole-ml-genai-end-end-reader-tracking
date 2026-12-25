@@ -50,6 +50,14 @@ def augment_copies(X, y, copies=24, seed=7):
 
 
 def main():
+    import argparse
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    missing = [p for p in ["data/font_glyphs.npz", "data/kaggle_glyphs.npz"]
+               if not os.path.isfile(os.path.join(ROOT, p))]
+    if missing:
+        print("Missing required input(s):", ", ".join(missing))
+        print("Run scripts/gen_glyphs.py first (needs the official font via\n        npm install @gole-number-system/gole-core and the Kaggle\n        dataset via scripts/download_dataset.py; see README).")
+        return 2
     set_seeds()
     import tensorflow as tf
     from tensorflow import keras
@@ -128,4 +136,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

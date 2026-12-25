@@ -282,6 +282,14 @@ def generate(out_dir, n=100, seed=SEED, exclude=()):
 
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _ap.ArgumentParser(description=__doc__).parse_args()
+    from labels import GOLE_PUA_TTF as _ttf
+    if not os.path.isfile(_ttf):
+        print("Official Gole PUA font not found:", _ttf)
+        print("Run: npm install @gole-number-system/gole-core")
+        print("(or set GOLE_PUA_TTF; see README).")
+        sys.exit(2)
     ROOT = os.path.normpath(os.path.join(_HERE, ".."))
     exclude = set()
     for rel in ["data/labels_train/annotations.csv",

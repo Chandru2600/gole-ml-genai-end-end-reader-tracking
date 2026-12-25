@@ -54,6 +54,14 @@ def heavy_vary(img, rng):
 
 
 def main():
+    import argparse
+    argparse.ArgumentParser(description=__doc__).parse_args()
+    missing = [p for p in ["models/gole_two_head.keras", "data/kaggle_glyphs.npz"]
+               if not os.path.isfile(os.path.join(ROOT, p))]
+    if missing:
+        print("Missing required input(s):", ", ".join(missing))
+        print("Run scripts/gen_glyphs.py and scripts/train_main.py first\n        (see README 'Commands').")
+        return 2
     os.makedirs(os.path.join(ROOT, "models"), exist_ok=True)
     os.makedirs(os.path.join(ROOT, "results"), exist_ok=True)
     set_seeds()
@@ -89,4 +97,4 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    sys.exit(main())

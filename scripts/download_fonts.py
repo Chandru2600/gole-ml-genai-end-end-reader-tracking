@@ -6,9 +6,10 @@ Licence: Gole Number System Community Licence v1.0
 unmodified, load only one build (Ligature or PUA) at a time, and keep the
 attribution: Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://www.esetu.in
 """
-import subprocess, sys
+import argparse, subprocess, sys
 
 if __name__ == "__main__":
+    argparse.ArgumentParser(description=__doc__).parse_args()
     cmd = ["git", "clone", "https://github.com/esetu-solutions/gole-number-system-fonts",
            "gole-number-system-fonts"]
     print("Running:", " ".join(cmd))

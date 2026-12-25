@@ -152,4 +152,15 @@ def run(out_dir=None, results_path=None):
 
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _ap.ArgumentParser(description=__doc__).parse_args()
+    from labels import GOLE_PUA_TTF as _ttf
+    from pipeline import MODEL_PATH as _mp
+    if not os.path.isfile(_ttf) or not os.path.isfile(
+            os.environ.get("GOLE_MODEL", _mp)):
+        print("Edge cases need the official font (npm install")
+        print("@gole-number-system/gole-core, or GOLE_PUA_TTF) and a")
+        print("trained model (models/gole_two_head.keras or GOLE_MODEL).")
+        print("See README 'Setup'/'Commands'.")
+        sys.exit(2)
     run(results_path=os.path.join(ROOT, "results/q1_edge_cases.json"))

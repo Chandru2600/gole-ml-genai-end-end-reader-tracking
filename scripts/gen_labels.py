@@ -124,6 +124,8 @@ def printable_pdf(path, n=120, seed=999):
 
 
 if __name__ == "__main__":
+    import argparse as _ap
+    _ap.ArgumentParser(description=__doc__).parse_args()
     build_glyph_bank()
     generate(5000, os.path.join(ROOT, "data/labels_train"), SEED)
     generate(300, os.path.join(ROOT, "data/labels_eval"), SEED + 777)

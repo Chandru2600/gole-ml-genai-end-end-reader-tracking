@@ -70,10 +70,24 @@ def make_gallery(pred_csv, data_dir, out_paths, n=20):
     return sel
 
 if __name__ == "__main__":
-    repo = os.path.join(ROOT, "repos",
-                        "gole-ml-genai-end-end-reader-tracking")
-    make_gallery(os.path.join(ROOT, "results/q1_kit_sim_predictions.csv"),
-                 os.path.join(ROOT, "user_test_kit/sim"),
-                 [os.path.join(ROOT, "results/q1_kit_sim_gallery.png"),
-                  os.path.join(repo, "assets/q1_kit_sim_gallery.png"),
-                  os.path.join(repo, "results/q1_kit_sim_gallery.png")])
+    import argparse
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--predictions",
+                    default=os.path.join(ROOT, "results", "q1_kit_sim_predictions.csv"))
+    ap.add_argument("--data-dir",
+                    default=os.environ.get('GOLE_KIT_DIR', os.path.join(ROOT, "user_test_kit", "sim")),
+                    help="directory with annotations.csv + images")
+    ap.add_argument("--out", action="append", default=None,
+                    help="output PNG (repeatable; default: results/ "
+                         "and assets/)")
+    args = ap.parse_args()
+    if not os.path.isfile(args.predictions) or not os.path.isfile(
+            os.path.join(args.data_dir, "annotations.csv")):
+        print("Missing predictions or dataset annotations:")
+        print(" ", args.predictions)
+        print(" ", os.path.join(args.data_dir, "annotations.csv"))
+        print("The user test kit is not redistributed in this repo; pass --data-dir <kit>/sim (annotations.csv + images) or set GOLE_KIT_DIR.")
+        sys.exit(2)
+    outs = args.out or [os.path.join(ROOT, "results", "q1_kit_sim_gallery.png"),
+                        os.path.join(ROOT, "assets", "q1_kit_sim_gallery.png")]
+    make_gallery(args.predictions, args.data_dir, outs)
