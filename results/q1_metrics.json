@@ -1,0 +1,210 @@
+{
+  "simulated_camera_labels": {
+    "overall": {
+      "n": 300,
+      "whole_number_exact_match": 0.9133333333333333,
+      "per_digit_acc": 0.9330845771144278,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.06999999999999995,
+      "mean_cer": 0.04578835978835979
+    },
+    "latency_ms": {
+      "mean": 266.0566666666667,
+      "median": 255.5,
+      "p95": 335.0
+    },
+    "by_distortion": {
+      "background": {
+        "n": 34,
+        "whole_number_exact_match": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.0
+      },
+      "blur": {
+        "n": 29,
+        "whole_number_exact_match": 0.5862068965517241,
+        "per_digit_acc": 0.7357512953367875,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.3793103448275862,
+        "mean_cer": 0.22991242474001095
+      },
+      "clean": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.0
+      },
+      "lowlight": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.0
+      },
+      "noise_jpeg": {
+        "n": 30,
+        "whole_number_exact_match": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.0
+      },
+      "occlusion": {
+        "n": 42,
+        "whole_number_exact_match": 1.0,
+        "per_digit_acc": 1.0,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.0
+      },
+      "perspective": {
+        "n": 40,
+        "whole_number_exact_match": 0.725,
+        "per_digit_acc": 0.7864963503649635,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.22499999999999998,
+        "mean_cer": 0.14119047619047617
+      },
+      "rotation": {
+        "n": 33,
+        "whole_number_exact_match": 0.9393939393939394,
+        "per_digit_acc": 0.9263392857142857,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0,
+        "mean_cer": 0.03852813852813852
+      },
+      "shadow": {
+        "n": 32,
+        "whole_number_exact_match": 0.96875,
+        "per_digit_acc": 0.9589371980676329,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03125,
+        "mean_cer": 0.0046875
+      }
+    },
+    "by_length_pairs": {
+      "4": {
+        "n": 28,
+        "whole_number_exact_match": 0.9642857142857143,
+        "per_digit_acc": 0.9910714285714286,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0357142857142857,
+        "mean_cer": 0.008928571428571428
+      },
+      "5": {
+        "n": 63,
+        "whole_number_exact_match": 0.8888888888888888,
+        "per_digit_acc": 0.9253968253968254,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.07936507936507942,
+        "mean_cer": 0.06349206349206349
+      },
+      "6": {
+        "n": 65,
+        "whole_number_exact_match": 0.9230769230769231,
+        "per_digit_acc": 0.9525641025641025,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.06153846153846154,
+        "mean_cer": 0.038461538461538464
+      },
+      "7": {
+        "n": 54,
+        "whole_number_exact_match": 0.9444444444444444,
+        "per_digit_acc": 0.9576719576719577,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.03703703703703709,
+        "mean_cer": 0.031746031746031744
+      },
+      "8": {
+        "n": 27,
+        "whole_number_exact_match": 0.8888888888888888,
+        "per_digit_acc": 0.9120370370370371,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.11111111111111116,
+        "mean_cer": 0.05555555555555555
+      },
+      "9": {
+        "n": 31,
+        "whole_number_exact_match": 0.8709677419354839,
+        "per_digit_acc": 0.899641577060932,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.12903225806451613,
+        "mean_cer": 0.07168458781362007
+      },
+      "10": {
+        "n": 32,
+        "whole_number_exact_match": 0.90625,
+        "per_digit_acc": 0.9109375,
+        "detection_rate": 1.0,
+        "rejection_rate": 0.0625,
+        "mean_cer": 0.048437499999999994
+      }
+    },
+    "failure_categories": {
+      "validation": 21,
+      "classification": 5
+    }
+  },
+  "kaggle_real_photo_sequences_test": {
+    "as_captured": {
+      "n": 42,
+      "segmentation_rate": 1.0,
+      "whole_number_exact_match": 0.9761904761904762,
+      "per_digit_acc": 0.99609375
+    },
+    "blur": {
+      "n": 42,
+      "segmentation_rate": 0.5952380952380952,
+      "whole_number_exact_match": 0.0,
+      "per_digit_acc": 0.0234375
+    },
+    "jpeg40": {
+      "n": 42,
+      "segmentation_rate": 1.0,
+      "whole_number_exact_match": 1.0,
+      "per_digit_acc": 1.0
+    },
+    "low_res": {
+      "n": 42,
+      "segmentation_rate": 0.6428571428571429,
+      "whole_number_exact_match": 0.07142857142857142,
+      "per_digit_acc": 0.203125
+    },
+    "motion_blur": {
+      "n": 42,
+      "segmentation_rate": 0.30952380952380953,
+      "whole_number_exact_match": 0.0,
+      "per_digit_acc": 0.01171875
+    },
+    "noise_heavy": {
+      "n": 42,
+      "segmentation_rate": 0.16666666666666666,
+      "whole_number_exact_match": 0.0,
+      "per_digit_acc": 0.0
+    },
+    "noise_light": {
+      "n": 42,
+      "segmentation_rate": 0.7857142857142857,
+      "whole_number_exact_match": 0.0,
+      "per_digit_acc": 0.015625
+    },
+    "shadow": {
+      "n": 42,
+      "segmentation_rate": 0.047619047619047616,
+      "whole_number_exact_match": 0.023809523809523808,
+      "per_digit_acc": 0.03515625
+    },
+    "tilt": {
+      "n": 42,
+      "segmentation_rate": 0.9523809523809523,
+      "whole_number_exact_match": 0.9047619047619048,
+      "per_digit_acc": 0.96484375
+    }
+  },
+  "provenance": "A synthetic simulated; B measured on Kaggle photographed printed sequences (not parcel labels, not our photographs)"
+}

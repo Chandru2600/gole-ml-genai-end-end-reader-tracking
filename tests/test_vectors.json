@@ -1,0 +1,1755 @@
+{
+  "generated_by": "shared/node/make_vectors.mjs using installed @gole-number-system/gole-core (official, MIT)",
+  "gole_core_version": "1.0.0",
+  "generated_date": "2026-12-25",
+  "attribution": "Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://www.esetu.in",
+  "pua_base": 58433,
+  "pua_base_hex": "U+E441",
+  "pua_end_hex": "U+E4A4",
+  "notes": [
+    "Measured/calculated: every expected value was produced by running the official gole-core package in Node; nothing is hand-written.",
+    "renderGole is DOM-only (operates on a ParentNode / [data-gole] elements) and is not vectorised.",
+    "PUA strings are duplicated as expected_codepoints / input_codepoints arrays to avoid encoding issues.",
+    "fromGole returns a JS number, so long IDs lose precision; see the 22-digit case. Use string-preserving helpers for IDs."
+  ],
+  "case_count": 88,
+  "cases": [
+    {
+      "id": "toGole-001",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 0
+      },
+      "options": null,
+      "note": "zero",
+      "expected": "00",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48
+      ]
+    },
+    {
+      "id": "toGole-002",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": null,
+      "note": "single digit, odd-length left pad",
+      "expected": "07",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        55
+      ]
+    },
+    {
+      "id": "toGole-003",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 35
+      },
+      "options": null,
+      "note": "one pair, no pad",
+      "expected": "35",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        51,
+        53
+      ]
+    },
+    {
+      "id": "toGole-004",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": null,
+      "note": "odd-length padding 123 -> 0123",
+      "expected": "0123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "toGole-005",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 505
+      },
+      "options": null,
+      "note": "odd-length padding",
+      "expected": "0505",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        53,
+        48,
+        53
+      ]
+    },
+    {
+      "id": "toGole-006",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 100
+      },
+      "options": null,
+      "note": "odd-length padding with trailing zeros",
+      "expected": "0100",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "toGole-007",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros preserved, then padded to whole pairs",
+      "expected": "000123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "toGole-008",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "0007"
+      },
+      "options": null,
+      "note": "leading zeros, already whole pairs",
+      "expected": "0007",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        48,
+        55
+      ]
+    },
+    {
+      "id": "toGole-009",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "0000"
+      },
+      "options": null,
+      "note": "all zeros",
+      "expected": "0000",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "toGole-010",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "123456789012345678901"
+      },
+      "options": null,
+      "note": "21-digit string ID, string-preserving, odd -> left pad",
+      "expected": "0123456789012345678901",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "toGole-011",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "12345"
+      },
+      "options": null,
+      "note": "odd-length 5-digit string",
+      "expected": "012345",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        50,
+        51,
+        52,
+        53
+      ]
+    },
+    {
+      "id": "toGole-012",
+      "fn": "toGole",
+      "input": {
+        "kind": "bigint",
+        "value": "1863486135148634156"
+      },
+      "options": null,
+      "note": "bigint 19 digits",
+      "expected": "01863486135148634156",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        56,
+        54,
+        51,
+        52,
+        56,
+        54,
+        49,
+        51,
+        53,
+        49,
+        52,
+        56,
+        54,
+        51,
+        52,
+        49,
+        53,
+        54
+      ]
+    },
+    {
+      "id": "toGole-013",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": null,
+      "note": "fraction padded right 12.5 -> 12.50",
+      "expected": "12.50",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        46,
+        53,
+        48
+      ]
+    },
+    {
+      "id": "toGole-014",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "12.500"
+      },
+      "options": null,
+      "note": "fraction trailing zeros kept, padded to whole pairs",
+      "expected": "12.5000",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        46,
+        53,
+        48,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "toGole-015",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "0.05"
+      },
+      "options": null,
+      "note": "fraction with leading zero",
+      "expected": "00.05",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        46,
+        48,
+        53
+      ]
+    },
+    {
+      "id": "toGole-016",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": ".5"
+      },
+      "options": null,
+      "note": "empty integer part",
+      "expected": "00.50",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        46,
+        53,
+        48
+      ]
+    },
+    {
+      "id": "toGole-017",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": -4.5
+      },
+      "options": null,
+      "note": "negative fraction, sign is not a Gole glyph",
+      "expected": "-04.50",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        45,
+        48,
+        52,
+        46,
+        53,
+        48
+      ]
+    },
+    {
+      "id": "toGole-018",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": -7
+      },
+      "options": null,
+      "note": "negative integer",
+      "expected": "-07",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        45,
+        48,
+        55
+      ]
+    },
+    {
+      "id": "toGole-019",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "+7"
+      },
+      "options": null,
+      "note": "explicit plus sign kept",
+      "expected": "+07",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        43,
+        48,
+        55
+      ]
+    },
+    {
+      "id": "toGole-020",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": null,
+      "note": "mixed text, each digit run padded separately",
+      "expected": "Bill 0505-2347",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        48,
+        53,
+        48,
+        53,
+        45,
+        50,
+        51,
+        52,
+        55
+      ]
+    },
+    {
+      "id": "toGole-021",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "20/11/2026"
+      },
+      "options": null,
+      "note": "date, slash separated",
+      "expected": "20/11/2026",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        50,
+        48,
+        47,
+        49,
+        49,
+        47,
+        50,
+        48,
+        50,
+        54
+      ]
+    },
+    {
+      "id": "toGole-022",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "1.5.2026"
+      },
+      "options": null,
+      "note": "dotted date, default decimalSeparator",
+      "expected": "01.05.2026",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        46,
+        48,
+        53,
+        46,
+        50,
+        48,
+        50,
+        54
+      ]
+    },
+    {
+      "id": "toGole-023",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "1.5.2026"
+      },
+      "options": {
+        "decimalSeparator": false
+      },
+      "note": "dotted date, decimalSeparator:false",
+      "expected": "01.05.2026",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        46,
+        48,
+        53,
+        46,
+        50,
+        48,
+        50,
+        54
+      ]
+    },
+    {
+      "id": "toGole-024",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "Price 12.5 kg"
+      },
+      "options": null,
+      "note": "mixed text with fraction",
+      "expected": "Price 12.50 kg",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        80,
+        114,
+        105,
+        99,
+        101,
+        32,
+        49,
+        50,
+        46,
+        53,
+        48,
+        32,
+        107,
+        103
+      ]
+    },
+    {
+      "id": "toGole-025",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "1,00,000"
+      },
+      "options": null,
+      "note": "single number with Indian grouping separators removed",
+      "expected": "100000",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        48,
+        48,
+        48,
+        48,
+        48
+      ]
+    },
+    {
+      "id": "toGole-026",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "Total 1,00,000 rupees"
+      },
+      "options": {
+        "grouping": ","
+      },
+      "note": "mixed text grouping option",
+      "expected": "Total 100000 rupees",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        84,
+        111,
+        116,
+        97,
+        108,
+        32,
+        49,
+        48,
+        48,
+        48,
+        48,
+        48,
+        32,
+        114,
+        117,
+        112,
+        101,
+        101,
+        115
+      ]
+    },
+    {
+      "id": "toGole-027",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "Total 1,00,000 rupees"
+      },
+      "options": null,
+      "note": "mixed text grouping default (groups padded separately)",
+      "expected": "Total 01,00,0000 rupees",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        84,
+        111,
+        116,
+        97,
+        108,
+        32,
+        48,
+        49,
+        44,
+        48,
+        48,
+        44,
+        48,
+        48,
+        48,
+        48,
+        32,
+        114,
+        117,
+        112,
+        101,
+        101,
+        115
+      ]
+    },
+    {
+      "id": "toGole-028",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": {
+        "minPairs": 2
+      },
+      "note": "minPairs:2 writes 7 as [00][07]",
+      "expected": "0007",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        48,
+        55
+      ]
+    },
+    {
+      "id": "toGole-029",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": {
+        "minPairs": 4
+      },
+      "note": "minPairs:4",
+      "expected": "00000123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        48,
+        48,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "toGole-030",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": {
+        "minPairs": 3
+      },
+      "note": "minPairs applies per number in mixed text",
+      "expected": "Bill 000505-002347",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        48,
+        48,
+        48,
+        53,
+        48,
+        53,
+        45,
+        48,
+        48,
+        50,
+        51,
+        52,
+        55
+      ]
+    },
+    {
+      "id": "toGole-031",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 12747.2
+      },
+      "options": {
+        "decimals": 2
+      },
+      "note": "decimals:2 fixed fraction digits",
+      "expected": "012747.20",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        50,
+        55,
+        52,
+        55,
+        46,
+        50,
+        48
+      ]
+    },
+    {
+      "id": "toGole-032",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": "1.005"
+      },
+      "options": {
+        "decimals": 2
+      },
+      "note": "decimals rounding half away from zero",
+      "expected": "01.01",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        46,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "toGole-033",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": {
+        "decimals": 0
+      },
+      "note": "decimals:0 rounds to integer",
+      "expected": "13",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        51
+      ]
+    },
+    {
+      "id": "toGole-034",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": {
+        "build": "pua"
+      },
+      "note": "build:pua via toGole",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58440
+      ]
+    },
+    {
+      "id": "toGole-035",
+      "fn": "toGole",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": {
+        "build": "pua"
+      },
+      "note": "build:pua two symbols",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58434,
+        58456
+      ]
+    },
+    {
+      "id": "toGole-036",
+      "fn": "toGole",
+      "input": {
+        "kind": "string",
+        "value": ""
+      },
+      "options": null,
+      "note": "empty string",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": []
+    },
+    {
+      "id": "toGolePUA-037",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": null,
+      "note": "pair 07 -> U+E448",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58440
+      ]
+    },
+    {
+      "id": "toGolePUA-038",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": null,
+      "note": "pairs 01,23",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58434,
+        58456
+      ]
+    },
+    {
+      "id": "toGolePUA-039",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": null,
+      "note": "fraction, decimal point stays plain",
+      "expected": ".",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58445,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "toGolePUA-040",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros -> pairs 00,01,23",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58433,
+        58434,
+        58456
+      ]
+    },
+    {
+      "id": "toGolePUA-041",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "string",
+        "value": "123456789012345678901"
+      },
+      "options": null,
+      "note": "21-digit string ID -> 11 symbols",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58434,
+        58456,
+        58478,
+        58500,
+        58522,
+        58434,
+        58456,
+        58478,
+        58500,
+        58522,
+        58434
+      ]
+    },
+    {
+      "id": "toGolePUA-042",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": null,
+      "note": "mixed text PUA, words/dash plain",
+      "expected": "Bill -",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        58438,
+        58438,
+        45,
+        58456,
+        58480
+      ]
+    },
+    {
+      "id": "toGolePUA-043",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "number",
+        "value": -4.5
+      },
+      "options": null,
+      "note": "negative PUA, sign plain",
+      "expected": "-.",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        45,
+        58437,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "toGolePUA-044",
+      "fn": "toGolePUA",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": {
+        "minPairs": 2
+      },
+      "note": "minPairs with PUA",
+      "expected": "",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        58433,
+        58440
+      ]
+    },
+    {
+      "id": "golePairs-045",
+      "fn": "golePairs",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": null,
+      "note": "pairs of 123",
+      "expected": [
+        "01",
+        "23"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-046",
+      "fn": "goleCount",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": null,
+      "note": "pairs of 123",
+      "expected": 2,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-047",
+      "fn": "golePairs",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": null,
+      "note": "integer+fraction pairs",
+      "expected": [
+        "12",
+        "50"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-048",
+      "fn": "goleCount",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": null,
+      "note": "integer+fraction pairs",
+      "expected": 2,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-049",
+      "fn": "golePairs",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros kept as pairs",
+      "expected": [
+        "00",
+        "01",
+        "23"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-050",
+      "fn": "goleCount",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros kept as pairs",
+      "expected": 3,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-051",
+      "fn": "golePairs",
+      "input": {
+        "kind": "string",
+        "value": "0007"
+      },
+      "options": null,
+      "note": "leading zeros",
+      "expected": [
+        "00",
+        "07"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-052",
+      "fn": "goleCount",
+      "input": {
+        "kind": "string",
+        "value": "0007"
+      },
+      "options": null,
+      "note": "leading zeros",
+      "expected": 2,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-053",
+      "fn": "golePairs",
+      "input": {
+        "kind": "string",
+        "value": "123456789012345678901"
+      },
+      "options": null,
+      "note": "21-digit string ID -> 11 pairs",
+      "expected": [
+        "01",
+        "23",
+        "45",
+        "67",
+        "89",
+        "01",
+        "23",
+        "45",
+        "67",
+        "89",
+        "01"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-054",
+      "fn": "goleCount",
+      "input": {
+        "kind": "string",
+        "value": "123456789012345678901"
+      },
+      "options": null,
+      "note": "21-digit string ID -> 11 pairs",
+      "expected": 11,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-055",
+      "fn": "golePairs",
+      "input": {
+        "kind": "number",
+        "value": -4.5
+      },
+      "options": null,
+      "note": "sign excluded from pairs",
+      "expected": [
+        "04",
+        "50"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-056",
+      "fn": "goleCount",
+      "input": {
+        "kind": "number",
+        "value": -4.5
+      },
+      "options": null,
+      "note": "sign excluded from pairs",
+      "expected": 2,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-057",
+      "fn": "golePairs",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": null,
+      "note": "mixed text pairs in order",
+      "expected": [
+        "05",
+        "05",
+        "23",
+        "47"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-058",
+      "fn": "goleCount",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": null,
+      "note": "mixed text pairs in order",
+      "expected": 4,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-059",
+      "fn": "golePairs",
+      "input": {
+        "kind": "number",
+        "value": 0
+      },
+      "options": null,
+      "note": "zero",
+      "expected": [
+        "00"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-060",
+      "fn": "goleCount",
+      "input": {
+        "kind": "number",
+        "value": 0
+      },
+      "options": null,
+      "note": "zero",
+      "expected": 1,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-061",
+      "fn": "golePairs",
+      "input": {
+        "kind": "string",
+        "value": "20/11/2026"
+      },
+      "options": null,
+      "note": "date pairs",
+      "expected": [
+        "20",
+        "11",
+        "20",
+        "26"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-062",
+      "fn": "goleCount",
+      "input": {
+        "kind": "string",
+        "value": "20/11/2026"
+      },
+      "options": null,
+      "note": "date pairs",
+      "expected": 4,
+      "expected_is_nan": false
+    },
+    {
+      "id": "golePairs-063",
+      "fn": "golePairs",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": {
+        "minPairs": 2
+      },
+      "note": "minPairs pairs",
+      "expected": [
+        "00",
+        "07"
+      ],
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-064",
+      "fn": "goleCount",
+      "input": {
+        "kind": "number",
+        "value": 7
+      },
+      "options": {
+        "minPairs": 2
+      },
+      "note": "minPairs count",
+      "expected": 2,
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleCount-065",
+      "fn": "goleCount",
+      "input": {
+        "kind": "bigint",
+        "value": "1863486135148634156"
+      },
+      "options": null,
+      "note": "official doc example: count 10",
+      "expected": 10,
+      "expected_is_nan": false
+    },
+    {
+      "id": "goleLabel-066",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "number",
+        "value": 123
+      },
+      "options": null,
+      "note": "plain label",
+      "expected": "123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "goleLabel-067",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "number",
+        "value": 12.5
+      },
+      "options": null,
+      "note": "fraction label, no padding",
+      "expected": "12.5",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        46,
+        53
+      ]
+    },
+    {
+      "id": "goleLabel-068",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros kept in label",
+      "expected": "00123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        48,
+        49,
+        50,
+        51
+      ]
+    },
+    {
+      "id": "goleLabel-069",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "string",
+        "value": "123456789012345678901"
+      },
+      "options": null,
+      "note": "21-digit string ID label exact",
+      "expected": "123456789012345678901",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        48,
+        49,
+        50,
+        51,
+        52,
+        53,
+        54,
+        55,
+        56,
+        57,
+        48,
+        49
+      ]
+    },
+    {
+      "id": "goleLabel-070",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "number",
+        "value": -4.5
+      },
+      "options": null,
+      "note": "negative label",
+      "expected": "-4.5",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        45,
+        52,
+        46,
+        53
+      ]
+    },
+    {
+      "id": "goleLabel-071",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "string",
+        "value": "Bill 505-2347"
+      },
+      "options": null,
+      "note": "mixed text label unchanged",
+      "expected": "Bill 505-2347",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        53,
+        48,
+        53,
+        45,
+        50,
+        51,
+        52,
+        55
+      ]
+    },
+    {
+      "id": "goleLabel-072",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "number",
+        "value": 12747.2
+      },
+      "options": {
+        "decimals": 2
+      },
+      "note": "official doc example 12747.20",
+      "expected": "12747.20",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        55,
+        52,
+        55,
+        46,
+        50,
+        48
+      ]
+    },
+    {
+      "id": "goleLabel-073",
+      "fn": "goleLabel",
+      "input": {
+        "kind": "string",
+        "value": ".5"
+      },
+      "options": null,
+      "note": "empty integer normalised to 0.5",
+      "expected": "0.5",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        46,
+        53
+      ]
+    },
+    {
+      "id": "fromGole-074",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "0123"
+      },
+      "options": null,
+      "note": "padded digits back to number",
+      "expected": 123,
+      "expected_is_nan": false
+    },
+    {
+      "id": "fromGole-075",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "12.50"
+      },
+      "options": null,
+      "note": "fraction",
+      "expected": 12.5,
+      "expected_is_nan": false
+    },
+    {
+      "id": "fromGole-076",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "-04.50"
+      },
+      "options": null,
+      "note": "negative",
+      "expected": -4.5,
+      "expected_is_nan": false
+    },
+    {
+      "id": "fromGole-077",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "00123"
+      },
+      "options": null,
+      "note": "leading zeros collapse in numeric value",
+      "expected": 123,
+      "expected_is_nan": false
+    },
+    {
+      "id": "fromGole-078",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "0123456789012345678901"
+      },
+      "options": null,
+      "note": "22-digit padded ID: JS number precision loss (documented)",
+      "expected": 123456789012345680000,
+      "expected_is_nan": false
+    },
+    {
+      "id": "fromGole-079",
+      "fn": "fromGole",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          [
+            "12"
+          ],
+          ".",
+          [
+            "50"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "PUA input 12.5",
+      "expected": 12.5,
+      "expected_is_nan": false,
+      "input_codepoints": [
+        58445,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "fromGole-080",
+      "fn": "fromGole",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          "-",
+          [
+            "04"
+          ],
+          ".",
+          [
+            "50"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "PUA negative input",
+      "expected": -4.5,
+      "expected_is_nan": false,
+      "input_codepoints": [
+        45,
+        58437,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "fromGole-081",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "abc"
+      },
+      "options": null,
+      "note": "not a number -> NaN",
+      "expected": null,
+      "expected_is_nan": true
+    },
+    {
+      "id": "fromGole-082",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": "Bill 0505"
+      },
+      "options": null,
+      "note": "mixed text -> NaN",
+      "expected": null,
+      "expected_is_nan": true
+    },
+    {
+      "id": "fromGole-083",
+      "fn": "fromGole",
+      "input": {
+        "kind": "string",
+        "value": ""
+      },
+      "options": null,
+      "note": "empty -> NaN",
+      "expected": null,
+      "expected_is_nan": true
+    },
+    {
+      "id": "fromGolePUA-084",
+      "fn": "fromGolePUA",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          [
+            "01",
+            "23"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "pairs 01,23 -> 0123",
+      "expected": "0123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        48,
+        49,
+        50,
+        51
+      ],
+      "input_codepoints": [
+        58434,
+        58456
+      ]
+    },
+    {
+      "id": "fromGolePUA-085",
+      "fn": "fromGolePUA",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          [
+            "12"
+          ],
+          ".",
+          [
+            "50"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "fraction separator passes through",
+      "expected": "12.50",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        49,
+        50,
+        46,
+        53,
+        48
+      ],
+      "input_codepoints": [
+        58445,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "fromGolePUA-086",
+      "fn": "fromGolePUA",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          "Bill ",
+          [
+            "05",
+            "05"
+          ],
+          "-",
+          [
+            "23",
+            "47"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "mixed text round-trip",
+      "expected": "Bill 0505-2347",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        48,
+        53,
+        48,
+        53,
+        45,
+        50,
+        51,
+        52,
+        55
+      ],
+      "input_codepoints": [
+        66,
+        105,
+        108,
+        108,
+        32,
+        58438,
+        58438,
+        45,
+        58456,
+        58480
+      ]
+    },
+    {
+      "id": "fromGolePUA-087",
+      "fn": "fromGolePUA",
+      "input": {
+        "kind": "pua_text",
+        "parts": [
+          "-",
+          [
+            "04"
+          ],
+          ".",
+          [
+            "50"
+          ]
+        ]
+      },
+      "options": null,
+      "note": "negative round-trip",
+      "expected": "-04.50",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        45,
+        48,
+        52,
+        46,
+        53,
+        48
+      ],
+      "input_codepoints": [
+        45,
+        58437,
+        46,
+        58483
+      ]
+    },
+    {
+      "id": "fromGolePUA-088",
+      "fn": "fromGolePUA",
+      "input": {
+        "kind": "string",
+        "value": "plain text 123"
+      },
+      "options": null,
+      "note": "no Gole symbols: unchanged",
+      "expected": "plain text 123",
+      "expected_is_nan": false,
+      "expected_codepoints": [
+        112,
+        108,
+        97,
+        105,
+        110,
+        32,
+        116,
+        101,
+        120,
+        116,
+        32,
+        49,
+        50,
+        51
+      ]
+    }
+  ]
+}

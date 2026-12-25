@@ -1,0 +1,44 @@
+{
+  "params": 19700,
+  "train_seconds": 1542.1,
+  "epochs_run": 30,
+  "font_test": {
+    "pair_acc": 1.0,
+    "main_acc": 1.0,
+    "modifier_acc": 1.0,
+    "n": 4200
+  },
+  "kaggle_validation": {
+    "pair_acc": 0.9836065573770492,
+    "main_acc": 0.9836065573770492,
+    "modifier_acc": 0.9959016393442623,
+    "n": 244
+  },
+  "kaggle_test": {
+    "pair_acc": 0.9921875,
+    "main_acc": 1.0,
+    "modifier_acc": 0.9921875,
+    "n": 256
+  },
+  "finetuned_on_kaggle_train": {
+    "font_test": {
+      "pair_acc": 0.99,
+      "main_acc": 0.9985714285714286,
+      "modifier_acc": 0.9911904761904762,
+      "n": 4200
+    },
+    "kaggle_validation": {
+      "pair_acc": 0.9959016393442623,
+      "main_acc": 0.9959016393442623,
+      "modifier_acc": 0.9959016393442623,
+      "n": 244
+    },
+    "kaggle_test": {
+      "pair_acc": 0.99609375,
+      "main_acc": 1.0,
+      "modifier_acc": 0.99609375,
+      "n": 256
+    }
+  },
+  "chosen": "finetuned"
+}

@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Gole Tracking-Number Reader — Demo</title>
+<meta name="description" content="Local demo UI for reading a Gole tracking number from a parcel-label image.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="wrap">
+    <p class="eyebrow">eSetu Gole ML assessment · Q1</p>
+    <h1>Gole tracking-number reader</h1>
+    <p class="lede">Upload or photograph a parcel label. The local model backend
+      locates the Gole number, reads it pair by pair, and validates the result.
+      Nothing leaves this machine: the image is sent only to the local
+      <code>/api/predict</code> endpoint.</p>
+  </div>
+</header>
+
+<main class="wrap">
+  <section class="card" aria-labelledby="input-heading">
+    <h2 id="input-heading">1 · Provide a label image</h2>
+
+    <div id="drop-zone" class="drop-zone" tabindex="0" role="button"
+         aria-label="Drop an image here, or press Enter to choose a file">
+      <p class="drop-title">Drag &amp; drop a label image here</p>
+      <p class="drop-sub">PNG or JPEG, up to 10&nbsp;MB</p>
+    </div>
+
+    <div class="button-row">
+      <label class="btn btn-primary" for="file-input">Choose image…</label>
+      <input id="file-input" type="file" accept="image/png,image/jpeg,image/webp" hidden>
+
+      <label class="btn" for="camera-input">Take photo…</label>
+      <input id="camera-input" type="file" accept="image/*" capture="environment" hidden>
+
+      <button id="webcam-btn" class="btn" type="button">Use webcam</button>
+    </div>
+
+    <div id="webcam-panel" class="webcam-panel" hidden>
+      <video id="webcam-video" autoplay playsinline muted aria-label="Webcam preview"></video>
+      <div class="button-row">
+        <button id="webcam-capture" class="btn btn-primary" type="button">Capture frame</button>
+        <button id="webcam-stop" class="btn" type="button">Close webcam</button>
+      </div>
+    </div>
+
+    <div class="samples">
+      <span class="samples-label" id="samples-label">Or try a sample:</span>
+      <div class="button-row" role="group" aria-labelledby="samples-label">
+        <button class="btn btn-sample" type="button" data-sample="samples/sample1.png">Sample 1</button>
+        <button class="btn btn-sample" type="button" data-sample="samples/sample2.png">Sample 2</button>
+        <button class="btn btn-sample" type="button" data-sample="samples/sample3.png">Sample 3</button>
+      </div>
+    </div>
+
+    <figure id="preview-figure" class="preview" hidden>
+      <img id="preview-img" alt="Preview of the selected label image">
+      <figcaption id="preview-caption"></figcaption>
+    </figure>
+
+    <div class="button-row">
+      <button id="predict-btn" class="btn btn-primary btn-large" type="button" disabled>
+        Read tracking number
+      </button>
+      <span id="status" class="status" role="status" aria-live="polite"></span>
+    </div>
+  </section>
+
+  <section class="card" id="result-card" aria-labelledby="result-heading" hidden>
+    <h2 id="result-heading">2 · Result</h2>
+
+    <div id="error-box" class="error-box" role="alert" hidden></div>
+
+    <div id="result-body">
+      <p class="result-label">Tracking number</p>
+      <p id="tracking-number" class="tracking-number">—</p>
+
+      <div id="validation" class="validation" aria-label="Validation checks"></div>
+
+      <p id="processing" class="processing"></p>
+
+      <h3>Pairs and confidence</h3>
+      <div id="pairs" class="pairs"></div>
+      <p id="pairs-empty" class="muted" hidden>No pairs were returned by the backend.</p>
+
+      <div id="region-block" hidden>
+        <h3>Detected Gole region</h3>
+        <img id="detected-region" class="region-img" alt="Cropped region of the label where the Gole number was detected">
+      </div>
+
+      <div id="segments-block" hidden>
+        <h3>Segmented glyphs</h3>
+        <div id="segments" class="segments"></div>
+      </div>
+
+      <div class="button-row">
+        <button id="copy-btn" class="btn" type="button">Copy result</button>
+        <button id="download-json-btn" class="btn" type="button">Download JSON</button>
+        <button id="download-txt-btn" class="btn" type="button">Download .txt</button>
+      </div>
+
+      <details class="raw">
+        <summary>Raw backend response (JSON)</summary>
+        <pre id="raw-json"></pre>
+      </details>
+    </div>
+  </section>
+
+  <section class="card card-note" aria-labelledby="how-heading">
+    <h2 id="how-heading">How to read this result</h2>
+    <ul>
+      <li>Each Gole glyph encodes one decimal <em>pair</em> (two digits). The tracking
+        number is the pairs joined in reading order.</li>
+      <li>The confidence bar under each pair is the model's own estimate for that
+        glyph — it is not a measured accuracy figure.</li>
+      <li><strong>Accepted</strong> means both validation checks passed: the expected
+        number of pairs was found (length) and the check pair matched (check).</li>
+      <li>If the model backend is not running yet, this page says so plainly and
+        shows no result — it never invents a prediction.</li>
+    </ul>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap">
+    <p>Gole Number System™ by eSetu Solutions Pvt. Ltd. – https://www.esetu.in</p>
+    <p class="muted">AI-assistance disclosure: this demo interface was built with AI
+      assistance as part of the eSetu Gole ML assessment. Predictions, when shown,
+      come solely from the local model backend; no result is fabricated by this page.</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

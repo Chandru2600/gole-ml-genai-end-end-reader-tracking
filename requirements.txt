@@ -1,0 +1,10 @@
+tensorflow-cpu
+opencv-python-headless
+numpy
+pandas
+scikit-learn
+matplotlib
+Pillow
+reportlab
+flask
+python-barcode
