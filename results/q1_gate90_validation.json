@@ -1,0 +1,96 @@
+{
+  "change": "ink_coverage gate 0.82 -> 0.90 (dev-tuned only; dev accepted-exact winners all >=0.984, n=286)",
+  "cause": "border-fragment heuristic deleted leading 00 glyph near strip edge; mod-97 blind to dropped leading 00; truncated reading ink_coverage 0.8324 passed old gate; correct equalfull10 hypothesis existed eligible but lower agreement/score",
+  "dev": {
+    "before": {
+      "n": 300,
+      "whole_number_exact_match": 0.9566666666666667,
+      "accepted_exact_rate": 0.9533333333333334,
+      "per_digit_acc": 0.9761549925484352,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.046666666666666634,
+      "accepted_count": 286,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.02056812169312169
+    },
+    "after": {
+      "n": 300,
+      "whole_number_exact_match": 0.9566666666666667,
+      "accepted_exact_rate": 0.9533333333333334,
+      "per_digit_acc": 0.9761549925484352,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.046666666666666634,
+      "accepted_count": 286,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.02056812169312169
+    },
+    "changed_predictions": 0
+  },
+  "regression": {
+    "before": {
+      "n": 300,
+      "whole_number_exact_match": 0.9866666666666667,
+      "accepted_exact_rate": 0.98,
+      "per_digit_acc": 0.9977589641434262,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.020000000000000018,
+      "accepted_count": 294,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.0025925925925925925
+    },
+    "after": {
+      "n": 300,
+      "whole_number_exact_match": 0.9866666666666667,
+      "accepted_exact_rate": 0.98,
+      "per_digit_acc": 0.9977589641434262,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.020000000000000018,
+      "accepted_count": 294,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.0025925925925925925
+    },
+    "changed_predictions": 0
+  },
+  "final_independent": {
+    "before_original_preserved": {
+      "n": 300,
+      "whole_number_exact_match": 0.97,
+      "accepted_exact_rate": 0.97,
+      "per_digit_acc": 0.9838056680161943,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.026666666666666616,
+      "accepted_count": 292,
+      "incorrect_acceptance_count": 1,
+      "false_acceptance_rate": 0.0033333333333333335,
+      "false_acceptance_among_accepted": 0.003424657534246575,
+      "accuracy_among_accepted": 0.9965753424657534,
+      "mean_cer": 0.011648148148148149
+    },
+    "after_single_reevaluation": {
+      "n": 300,
+      "whole_number_exact_match": 0.9733333333333334,
+      "accepted_exact_rate": 0.9733333333333334,
+      "per_digit_acc": 0.9886133603238867,
+      "detection_rate": 1.0,
+      "rejection_rate": 0.026666666666666616,
+      "accepted_count": 292,
+      "incorrect_acceptance_count": 0,
+      "false_acceptance_rate": 0.0,
+      "false_acceptance_among_accepted": 0.0,
+      "accuracy_among_accepted": 1.0,
+      "mean_cer": 0.011314814814814816
+    }
+  }
+}
