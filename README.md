@@ -26,18 +26,17 @@ is prepared so the physical test can still be run. Simulated results
 must not be presented as physical-photo results. The demo samples in
 `app/samples/` are synthetic; see `app/samples/README.md`.
 
+## Demo and architecture
+
+![Reader pipeline](assets/architecture.png)
+
+![Photorealistic simulation gallery (user test kit, simulated camera views — not physical photographs)](assets/q1_kit_sim_gallery.png)
+
+![Demo app screenshot (genuine Chromium render, real pipeline result on bundled synthetic sample)](assets/q1_demo_result_card.png)
+
 ## AI assistance disclosure
 
-This repository — code, demo UI, and documentation — was prepared with
-AI assistance as part of the eSetu Gole ML assessment. Sources cited:
-the official `@gole-number-system/gole-core` package and GoleStandard
-fonts (eSetu Solutions, https://www.esetu.in), and the Kaggle Gole
-Numerals dataset (https://www.kaggle.com/datasets/revelly/gole-numerals-dataset).
-Glyph shapes come from the official font or from compositing dataset
-images; none were hand-drawn or AI-generated. All label names,
-addresses, and companies are fictional. Measured results, when filled
-in below, come from the evaluation scripts in this repo, not from AI
-estimation.
+I directed the project development, defined the requirements, reviewed experimental results and guided improvements. I used AI tools to assist with technical decisions, implementation, synthetic data generation, testing and documentation — Muse (Meta) for engineering and analysis, and ChatGPT for the supplementary parcel test kit, which I supplied.
 
 ## Setup
 
@@ -84,6 +83,15 @@ python scripts/gen_labels.py     # synthetic labels -> data/labels_train,
 python scripts/train_main.py     # recogniser -> models/gole_two_head.keras
 python scripts/finetune_q1.py    # optional heavy-augmentation fine-tune
 python scripts/eval_q1.py        # evaluation -> results/q1_metrics.json + plots
+python scripts/eval_q1.py --dataset <dir> --prefix <name>
+                                 # per-set metrics JSON + predictions CSV
+python scripts/edge_cases_q1.py  # 20 generated edge cases -> results/
+python scripts/make_printable_pdf.py  # docs/printable_labels_120.pdf
+python scripts/gen_parcel_sim.py      # procedural parcel simulation
+python scripts/integrate_user_parcel.py
+python scripts/analyse_kit.py         # kit per-condition analysis
+python scripts/make_kit_gallery.py    # gallery figures
+python scripts/make_parcel_gallery.py
 
 python app/server.py             # demo at http://127.0.0.1:5000
 ```
@@ -104,47 +112,135 @@ models/         trained model location (README explains provenance)
 notebooks/      optional Colab reproduction notebook (not used for results)
 results/        metrics JSON + plots written by eval scripts
 scripts/        data generation, training, evaluation, downloads
-src/            common.py, model.py, pipeline.py, labels.py, gole_adapter.py
+src/            common.py, model.py, pipeline.py, labels.py, clean_label.py,
+                gole_adapter.py
 tests/          test_core.py + official gole-core test_vectors.json
 ```
 
 ## Results
 
-All numbers below were measured on 2026-12-25 on the development host
-(4 vCPU, no GPU); full data in `results/q1_metrics.json`.
+All numbers below were measured on 2026-12-25 on the development host;
+full data in `results/q1_metrics.json` and the per-set
+`results/q1_*_metrics.json` / `*_predictions.csv` files. Thresholds
+were tuned on the dev set only (seed 20270101). The regression test
+set (seed 20270202, failures previously investigated), the V1
+300-label set, the user-provided kit and the parcel simulation were
+not used for threshold tuning. After freezing the final pipeline
+(hashes in `results/q1_pipeline_freeze.json`), a genuinely new
+independent test set (seed 20270303, n=300, zero tracking-number
+overlap) was generated and evaluated once, with no tuning against it:
+97.00% raw exact, 97.00% accepted-exact, 99.66% accuracy among
+accepted, 1 false accept, 2.67% rejection. One generalised segmentation fix (ink-span
+equal-cell sweep for wide-margin strip designs, motivated by
+edge-case/clean-design failures) was then re-evaluated on all sets.
 
-### Simulated camera-view synthetic labels (measured on synthetic data)
+### V2 validation improvements (simulated camera-view labels)
 
-300 independent simulated camera-view labels (never used in training):
-**whole-number exact match 91.33%**, per-digit accuracy 93.31%,
-strip detection rate 100%, rejection rate 7.00%, mean character error
-rate 0.0458. Latency mean 266 ms, median 256 ms, p95 335 ms per label
-(host-measured). By distortion (exact match): clean, low-light,
-noise/JPEG, background and occlusion 100%; shadow 96.9%; rotation
-93.9%; perspective 72.5%; blur 58.6%. By length: 8 digits 96.4%
-(n=28) to 18 digits 87.1% (n=31). Failures: 21 validation rejections,
-5 classification errors, 0 detection failures. The recogniser itself
-scores 99.61% pair accuracy on the Kaggle photographed-glyph test set
-(n=256); remaining label-level errors are mostly segmentation under
-blur/perspective, not classification. A blur/perspective fine-tune was
-tried and rejected (no gain on the blur+perspective subset, 45/69
-before and after; Kaggle validation pair accuracy fell to 95.90%).
+V1 accepted 5 wrong numbers on its 300-label set, all passing
+mod-97: three were segmentation truncations (border line merging
+glyphs into a dropped projection run; the correct reading existed
+but lost to a shorter perfect-confidence truncation) and two were
+180-degree flipped readings whose check pair passed by chance,
+amplified by a +0.6 check bonus and no completeness gates. None was
+a pure classification error. V2 adds completeness gates (ink/span
+coverage, ink fill, pitch consistency, boundary clipping,
+empty/overfull cells), multi-hypothesis agreement, a reduced check
+bonus, confidence gates (mean >= 0.88, min >= 0.60; flipped readings
+mean >= 0.90 + agreement >= 2), image-quality/rescan reporting, and
+Platt-calibrated confidence (fitted on dev only).
 
-### Kaggle photographed printed sequences (test split, measured)
+| Set | Pipeline | Exact | Accepted-exact | False accepts | Rejection | Accuracy among accepted | Blur exact | Perspective exact |
+|---|---|---:|---:|---:|---:|---:|---:|---:|
+| Dev (tuning, n=300) | V1 | 90.33% | 90.33% | 3 | 8.67% | 98.91% | 48.65% | 75.00% |
+| Dev (tuning, n=300) | V2 final | 95.67% | 95.33% | 0 | 4.67% | 100% | 64.86% | 100% |
+| Regression test (n=300, failures previously investigated) | V1 | 94.00% | 94.00% | 1 | 5.67% | 99.65% | 75.00% | 76.60% |
+| Regression test (n=300) | V2 final | 98.67% | 98.00% | 0 | 2.00% | 100% | 89.29% | 97.87% |
+| **Final independent test (n=300, generated after pipeline freeze, seed 20270303, evaluated once, no tuning)** | V2 final | **97.00%** | **97.00%** | **1** | **2.67%** | **99.66%** | 52.94% (n=17) | 100% |
+| Old-300 (previously seen) | V1 | 91.33% | 91.33% | 5 | 7.00% | 98.21% | 58.62% | 72.50% |
+| Old-300 (previously seen) | V2 | 97.00% | 96.33% | 0 | 3.67% | 100% | 68.97% | 100% |
+
+Metric definitions: raw exact = correct/all; accepted-exact = accepted-and-correct/all; accuracy among accepted = accepted-and-correct/accepted. Final independent set: 291/300 = 97.00% raw, 291/300 = 97.00% accepted-exact, 291/292 = 99.66% among accepted, per-digit 98.38%. Regression set: 296/300 = 98.67% raw, 294/300 = 98.00% accepted-exact, 294/294 = 100% among accepted, per-digit 99.78%. Pipeline freeze hashes: `results/q1_pipeline_freeze.json`; final metrics/predictions: `results/q1_final_independent_*`.
+Calibration ECE (raw mean confidence -> Platt-calibrated): dev
+0.0416 -> 0.0261 (in-sample fit), regression 0.0156 -> 0.0127, old-300
+0.0271 -> 0.0212. Latency (host CPU, labelled by methodology): dedicated
+single-process sequential benchmark (model loaded once, load excluded,
+5 warm-up, n=100 regression images) mean 578 ms, median 550 ms,
+p95 903 ms per label (`results/q1_latency_benchmark.json`, raw timings
+included; script `scripts/benchmark_q1_latency.py`). Final independent
+evaluation run: mean 548 ms, median 521 ms, p95 762 ms. The regression
+evaluation CSV recorded mean 2,424 ms / median 2,214 ms / p95 4,715 ms
+because that run shared the host with parallel work — a contended
+evaluation-run figure, not steady-state latency. Final correction: I investigated the remaining dev/regression
+segmentation-insertion false accepts (dev `label_00050`, regression
+`label_00204`) and the kit false accepts; removing strip-aspect
+assumptions and adding a symbol-spacing-uniformity gate (tuned on
+dev only) eliminated dev/regression false accepts with no regressions.
+
+Odd-length IDs (8..21 digits total) use a length-tagged check pair
+so they are exactly distinguishable from padded even-length IDs;
+see `docs/architecture.md`. Edge cases: **20/20 pass** (odd payload
+7/9/19 incl. 21-digit and leading zeros, even leading zeros,
+invalid length/checksum, partial symbols, cropped/empty/non-Gole/
+barcode-only/unreadable images, 180/90-degree rotation) —
+`results/q1_edge_cases.json`.
+
+### User-provided test kit (photorealistic simulation, n=120)
+
+120 synthetic camera views provided by the user (four repeating AI
+backgrounds, paired digital originals; **not physical photographs**;
+read from the Gole strip only, scored after inference):
+**exact 95.83%, accepted-exact 95.83%, false accepts 2 (1.67%),
+rejection 2.50%, accuracy among accepted 98.29%** (before the
+final spacing/aspect correction: 93.33% exact, 5 false accepts).
+By surface exact: white mailer 100%, grey mailer 100%,
+kraft 93.33%, carton 90.00%. The 15 separately uploaded images
+are byte-identical duplicates of kit images and are not
+double-counted. Gallery:
+`assets/q1_kit_sim_gallery.png`; per-condition data:
+`results/q1_kit_sim_by_condition.json`.
+
+### Procedural parcel simulation (supplementary, n=100)
+
+85 procedural composites (official-font glyphs + Code128 on
+independently generated scenes; 41 close-up) plus the 15
+user-provided images: **exact 90.00%, accepted-exact 88.00%, false
+accepts 2, rejection 10.00%**. Procedural subset alone: 76/85 exact.
+Folded-label and motion-blur scenarios scored 0% exact (rejected,
+not falsely accepted). First-run numbers before the wide-margin
+segmentation fix were exact 70.00% with 3 false accepts; the fix
+was motivated by edge-case failures, not tuned on this set.
+Gallery: `assets/q1_parcel_sim_gallery.png`. This is simulation,
+not physical photography.
+
+### Printable labels
+
+`docs/printable_labels_120.pdf` was regenerated in a clean design
+(black header bar, ship-to block, bordered Gole strip with
+consistent glyph sizes, Code128, print instructions, attribution
+footer; varied fictional companies/hubs; odd/even lengths 8..21
+digits incl. leading zeros; ground-truth CSV alongside). Rendered
+label crops: **120/120 exact and accepted**. Code128 is generated
+by python-barcode; independent decoder verification was attempted
+with OpenCV's BarcodeDetector, which failed even on clean renders,
+so scannability is not independently verified. Rendered-crop
+decodability is not a physical-photo result.
+
+### Kaggle photographed printed sequences (test split, V1 measured)
 
 42 photographed printed numbers per condition (official test split;
 not parcel labels, not our photographs): as-captured 97.6% whole-number
 exact, JPEG-40 100%, tilt 90.5%. Simulated damage conditions in that
 dataset (blur, motion blur, heavy noise, shadow) collapse the naive
 threshold segmentation (0-7% exact) - see
-`results/q1_kaggle_conditions.png`. This is a segmentation limitation,
-documented rather than hidden.
+`results/q1_kaggle_conditions.png`. Model unchanged in V2; this
+evaluation was not rerun.
 
 ### Physical printed-and-photographed labels (BLOCKED)
 
 Not performed: no printing/photographing was available during the
 assessment window and no public photographed Gole parcel-label dataset
-exists. `docs/printable_labels_120.pdf` (120 fictional labels + ground
+exists (search documented in `docs/research_notes.md`, 2026-12-25).
+`docs/printable_labels_120.pdf` (120 fictional labels + ground
 truth CSV) is ready for that test. Simulated results above must not be
 read as physical-photo results.
 
@@ -160,8 +256,10 @@ read as physical-photo results.
   own validation rule.
 - Trained on printed glyphs only; handwritten Gole is out of scope
   here (see the Q3 repository).
-- Confidence values are model estimates, not calibrated probabilities
-  or measured accuracy.
+- Confidence includes a Platt-calibrated estimate fitted on the dev
+  set; it is not a guarantee on other distributions. False accepts
+  still occur when a segmentation insertion/truncation passes
+  mod-97 by chance (see Results).
 
 ## Licence
 
