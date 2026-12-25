@@ -245,6 +245,15 @@ def test_pipeline_gate_failures():
     clipped = {**base, "features": {**base["features"],
                                     "edge_clipped": True}}
     assert "boundary_clipping" in pipeline._gate_failures(clipped)
+    # A dropped leading "00" pair passes mod-97 unchanged, so the
+    # ink-coverage completeness gate is the only defence: a reading
+    # covering 85% of strip ink (one glyph of ten missing) must fail,
+    # while dev accepted-exact winners all covered >= 98.4%.
+    assert pipeline.GATES["ink_coverage"] == 0.90
+    dropped = {**base, "features": {**base["features"],
+                                    "ink_coverage": 0.85}}
+    assert "incomplete_strip_coverage" in \
+        pipeline._gate_failures(dropped)
 
 
 def test_calibration_monotonic():
