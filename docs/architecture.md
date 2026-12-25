@@ -40,7 +40,10 @@ the selection pool is restricted to aspect-plausible eligible
 readings so spurious sweep counts cannot outscore it; wide-margin
 designs fall back to the full eligible pool. Every segmented cell from every
 hypothesis is classified in a single batched CNN call. Hypotheses
-must pass completeness gates — ink coverage of the strip, span
+must pass completeness gates — ink coverage of the strip (>= 0.90;
+dev accepted-exact winners all >= 0.984 — this gate is the defence
+against a dropped leading `00` pair, which mod-97 cannot detect;
+see `results/q1_leading_zero_investigation.md`), span
 coverage, symbol-count/pitch consistency with strip height, boundary
 clipping, empty/overfull cells — plus confidence thresholds (mean
 >= 0.88, min >= 0.60; flipped readings need mean >= 0.90 and
