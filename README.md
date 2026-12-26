@@ -1,5 +1,9 @@
 # Gole ML — End-to-End Parcel-Label Tracking Reader (Q1)
 
+## [Gole Studio 1.1 for Android](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio)
+
+Read a Gole tracking strip from a camera or gallery image. The updated scanner can handle a partially visible frame. [Installation and source code](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio).
+
 ## Dataset Preview
 
 [14 parcel labels, expected IDs and measured predictions](sample_dataset/README.md)
