@@ -1,8 +1,8 @@
 # Gole ML — End-to-End Parcel-Label Tracking Reader (Q1)
 
-## [Gole Studio 1.1 for Android](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio)
+## [Gole Studio 1.2 for Android](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio)
 
-Read a Gole tracking strip from a camera or gallery image. The updated scanner can handle a partially visible frame. [Installation and source code](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio).
+Read a Gole tracking strip from a camera or gallery image. The scanner automatically crops the detected row, even with a partially visible frame. [Installation and source code](https://github.com/Chandru2600/gole-ml-genai-tinyml-recognition-small-device/tree/main/studio).
 
 ## Dataset Preview
 
